@@ -5,151 +5,401 @@
 <title>Evaluación SebaMad</title>
 <style>
   :root {
-    --fondo: #F8FBFB;
-    --marino: #0A2832;
-    --petroleo: #0E7080;
-    --calipso: #2CB6C4;
-    --calipso-m: #B6E8EC;
-    --calipso-c: #DDF5F7;
-    --linea: #B7DDE1;
+    --fondo: #F8FBFB; --marino: #0A2832; --petroleo: #0E7080; --calipso: #2CB6C4;
+    --calipso-m: #B6E8EC; --calipso-c: #DDF5F7; --linea: #B7DDE1;
     --W: 1920px; --H: 1080px; --u: 10.8px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: #000; overflow: hidden; }
-  body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  body, svg text { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
   #stage { position: relative; width: var(--W); height: var(--H); background: var(--fondo); overflow: hidden; color: var(--marino); }
   .v #stage { --W: 1080px; --H: 1920px; }
-  .escena { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 calc(var(--u)*12); opacity: 0; }
-  .v .escena { padding: 0 calc(var(--u)*8); }
+  #puntos { position: absolute; inset: -60px; background-image: radial-gradient(circle, var(--linea) 2px, transparent 2.5px); background-size: 44px 44px; opacity: .55; }
+  .escena { position: absolute; inset: 0; display: grid; grid-template-columns: 42% 58%; align-items: center; padding: 0 calc(var(--u)*4) 0 calc(var(--u)*10); visibility: hidden; }
+  .v .escena { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: start; padding: calc(var(--u)*15) calc(var(--u)*7) calc(var(--u)*5); }
   .oscura { background: var(--marino); color: #fff; }
-  .fondo-palabra { position: absolute; font-weight: 800; letter-spacing: -0.05em; line-height: .8; color: var(--calipso-c); white-space: nowrap; pointer-events: none; }
-  .oscura .fondo-palabra { color: #0F3440; }
-  .kicker { font-size: calc(var(--u)*2.2); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--petroleo); margin-bottom: calc(var(--u)*3); position: relative; }
-  .oscura .kicker { color: var(--calipso); }
-  .titular { font-size: calc(var(--u)*9.6); font-weight: 700; letter-spacing: -0.035em; line-height: 1.02; position: relative; }
-  .v .titular { font-size: calc(var(--u)*8.8); }
+  .texto { position: relative; z-index: 2; }
+  .ilus { height: 100%; display: flex; align-items: center; justify-content: center; min-height: 0; }
+  .ilus svg { width: 100%; height: 94%; overflow: visible; }
+  .v .ilus svg { height: 100%; }
+  .kicker { display: inline-block; font-size: calc(var(--u)*2.1); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--petroleo); background: var(--calipso-c); padding: calc(var(--u)*.9) calc(var(--u)*1.8); margin-bottom: calc(var(--u)*3); }
+  .oscura .kicker { color: var(--marino); background: var(--calipso); }
+  .titular { font-size: calc(var(--u)*7.6); font-weight: 750; letter-spacing: -0.035em; line-height: 1.03; }
   .titular em { font-style: normal; color: var(--calipso); }
-  .apoyo { font-size: calc(var(--u)*3.4); font-weight: 400; line-height: 1.3; margin-top: calc(var(--u)*4); color: var(--petroleo); max-width: calc(var(--u)*120); position: relative; }
-  .v .apoyo { font-size: calc(var(--u)*3.9); }
+  .apoyo { font-size: calc(var(--u)*3.1); line-height: 1.3; margin-top: calc(var(--u)*3.4); color: var(--petroleo); }
+  .v .apoyo { font-size: calc(var(--u)*3.5); }
   .oscura .apoyo { color: var(--calipso-m); }
-  .linea { height: 2px; background: var(--linea); transform-origin: left center; position: relative; }
-  .rect { position: absolute; background: var(--calipso); }
-  .tarjetas { display: flex; gap: calc(var(--u)*3); margin-top: calc(var(--u)*6); position: relative; }
-  .v .tarjetas { flex-direction: column; }
-  .tarjeta { flex: 1; border: 2px solid var(--linea); background: #fff; padding: calc(var(--u)*4) calc(var(--u)*4.5); }
-  .tarjeta b { display: block; font-size: calc(var(--u)*5.6); font-weight: 700; letter-spacing: -0.03em; }
-  .tarjeta span { display: block; font-size: calc(var(--u)*2.8); color: var(--petroleo); margin-top: calc(var(--u)*1.2); line-height: 1.3; }
-  .tarjeta .barra { height: calc(var(--u)*0.9); width: calc(var(--u)*8); background: var(--calipso); margin-bottom: calc(var(--u)*3); }
-  .paso { display: flex; align-items: baseline; gap: calc(var(--u)*4); padding: calc(var(--u)*3) 0; border-top: 2px solid var(--linea); position: relative; }
-  .paso:last-child { border-bottom: 2px solid var(--linea); }
-  .paso .n { font-size: calc(var(--u)*6); font-weight: 800; color: var(--calipso); min-width: calc(var(--u)*7); letter-spacing: -0.04em; }
-  .paso .t { font-size: calc(var(--u)*4.4); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
-  .v .paso .t { font-size: calc(var(--u)*4.6); }
-  .cta { display: inline-block; margin-top: calc(var(--u)*6); background: var(--calipso); color: var(--marino); font-weight: 700; font-size: calc(var(--u)*4.2); padding: calc(var(--u)*2.6) calc(var(--u)*5); letter-spacing: -0.01em; position: relative; align-self: flex-start; }
-  .url { font-size: calc(var(--u)*7); font-weight: 800; letter-spacing: -0.04em; color: #fff; margin-top: calc(var(--u)*3); position: relative; }
-  .firma { position: absolute; left: calc(var(--u)*12); bottom: calc(var(--u)*7); font-size: calc(var(--u)*2.4); color: var(--calipso-m); letter-spacing: .06em; }
-  .v .firma { left: calc(var(--u)*8); bottom: calc(var(--u)*12); }
+  .url { font-size: calc(var(--u)*6.4); font-weight: 800; letter-spacing: -0.04em; color: #fff; margin-top: calc(var(--u)*3); }
+  .firma { margin-top: calc(var(--u)*5); font-size: calc(var(--u)*2.3); color: var(--calipso-m); letter-spacing: .06em; }
+  .wipe { position: absolute; inset: 0; z-index: 20; transform: translateX(-101%); }
+  #wipe1 { background: var(--calipso); } #wipe2 { background: var(--marino); }
   #progreso { position: absolute; left: 0; bottom: 0; height: calc(var(--u)*0.6); background: var(--calipso); width: 0; z-index: 10; }
 </style>
 </head>
 <body>
 <div id="stage">
+<div id="puntos"></div>
 
-  <!-- 1 · Gancho -->
-  <section class="escena" data-ini="0" data-fin="4.6">
-    <div class="fondo-palabra" data-a="fade" data-t="0" style="font-size:calc(var(--u)*40); right:-4%; bottom:-6%;">dolor</div>
+<!-- A · Gancho: paciente con dolor y dudas -->
+<section class="escena" data-ini="0" data-fin="5">
+  <div class="texto">
     <div class="kicker" data-a="up" data-t="0.2">Evaluación gratuita</div>
-    <h1 class="titular"><span data-a="up" data-t="0.5" style="display:block">¿Te duele</span><span data-a="up" data-t="0.9" style="display:block">y no sabes</span><span data-a="up" data-t="1.3" style="display:block">por dónde <em>empezar?</em></span></h1>
-  </section>
+    <h1 class="titular"><span data-a="up" data-t="0.5" style="display:block">¿Te duele</span><span data-a="up" data-t="0.8" style="display:block">y no sabes</span><span data-a="up" data-t="1.1" style="display:block">por dónde <em>empezar?</em></span></h1>
+  </div>
+  <div class="ilus"><svg viewBox="0 0 900 900">
+    <line x1="160" y1="866" x2="740" y2="866" stroke="#B7DDE1" stroke-width="4"/>
+    <g id="aCuerpo">
+      <rect x="392" y="560" width="54" height="290" rx="26" fill="#0A2832"/>
+      <rect x="454" y="560" width="54" height="290" rx="26" fill="#0A2832"/>
+      <rect x="378" y="836" width="74" height="28" rx="14" fill="#0E7080"/>
+      <rect x="448" y="836" width="74" height="28" rx="14" fill="#0E7080"/>
+      <g id="aBrazoL"><rect x="338" y="320" width="42" height="220" rx="21" fill="#0B5F6C"/><circle cx="359" cy="545" r="22" fill="#E7BFA0"/></g>
+      <rect x="370" y="300" width="160" height="290" rx="60" fill="#0E7080"/>
+      <rect x="434" y="230" width="32" height="80" fill="#E7BFA0"/>
+      <g id="aCabeza">
+        <circle cx="450" cy="200" r="58" fill="#E7BFA0"/>
+        <path d="M391 208 Q386 130 450 130 Q514 130 509 208 Q502 166 450 164 Q398 166 391 208Z" fill="#0A2832"/>
+      </g>
+      <g transform="rotate(12 521 330)"><rect x="500" y="320" width="42" height="200" rx="21" fill="#0B5F6C"/><circle cx="521" cy="520" r="22" fill="#E7BFA0"/></g>
+      <g id="aDolor"><circle class="ring" cx="478" cy="512" fill="none" stroke="#2CB6C4" stroke-width="6"/><circle class="ring" cx="478" cy="512" fill="none" stroke="#2CB6C4" stroke-width="6"/><circle cx="478" cy="512" r="12" fill="#2CB6C4"/></g>
+    </g>
+    <g id="aChip0"><rect x="-95" y="-30" width="190" height="60" rx="30" fill="#fff" stroke="#B7DDE1" stroke-width="3"/><text text-anchor="middle" y="9" font-size="25" font-weight="650" fill="#0A2832">¿Reposo?</text></g>
+    <g id="aChip1"><rect x="-105" y="-30" width="210" height="60" rx="30" fill="#fff" stroke="#B7DDE1" stroke-width="3"/><text text-anchor="middle" y="9" font-size="25" font-weight="650" fill="#0A2832">¿Ejercicio?</text></g>
+    <g id="aChip2"><rect x="-95" y="-30" width="190" height="60" rx="30" fill="#0A2832"/><text text-anchor="middle" y="9" font-size="25" font-weight="650" fill="#fff">¿Esperar?</text></g>
+  </svg></div>
+</section>
 
-  <!-- 2 · Analogía -->
-  <section class="escena oscura" data-ini="4.6" data-fin="10.4">
-    <div class="fondo-palabra" data-a="fade" data-t="4.6" style="font-size:calc(var(--u)*38); left:-3%; top:-4%;">alarma</div>
-    <div class="kicker" data-a="up" data-t="4.9">Piénsalo así</div>
-    <h2 class="titular" data-a="up" data-t="5.2">El dolor es una <em>alarma.</em></h2>
-    <p class="apoyo" data-a="up" data-t="6.6">Antes de apagarla, conviene entender qué la está activando.</p>
-  </section>
+<!-- B · Analogía: alarma -->
+<section class="escena oscura" data-ini="5" data-fin="10.5">
+  <div class="texto">
+    <div class="kicker" data-a="up" data-t="5.3">Piénsalo así</div>
+    <h2 class="titular" data-a="up" data-t="5.6">El dolor es una <em>alarma.</em></h2>
+    <p class="apoyo" data-a="up" data-t="6.8">Antes de apagarla, conviene entender qué la está activando.</p>
+  </div>
+  <div class="ilus"><svg viewBox="0 0 900 900">
+    <line x1="120" y1="170" x2="780" y2="170" stroke="#0E7080" stroke-width="4"/>
+    <g id="bOndas"></g>
+    <rect x="340" y="170" width="220" height="44" fill="#F8FBFB"/>
+    <ellipse cx="450" cy="214" rx="110" ry="26" fill="#F8FBFB"/>
+    <circle id="bLed" cx="450" cy="214" r="9" fill="#2CB6C4"/>
+    <g id="bLupa"><circle cx="0" cy="0" r="78" fill="none" stroke="#F8FBFB" stroke-width="14"/><rect x="50" y="48" width="26" height="120" rx="13" fill="#F8FBFB" transform="rotate(-45 63 60)"/><text text-anchor="middle" y="22" font-size="66" font-weight="800" fill="#2CB6C4">?</text></g>
+  </svg></div>
+</section>
 
-  <!-- 3 · Qué es -->
-  <section class="escena" data-ini="10.4" data-fin="16.6">
-    <div class="rect" data-a="grow" data-t="10.5" style="left:0; top:0; width:calc(var(--u)*1.4); height:100%;"></div>
-    <div class="kicker" data-a="up" data-t="10.7">Por eso existe</div>
-    <h2 class="titular" data-a="wipe" data-t="11.0">Tu evaluación gratuita</h2>
-    <div class="tarjetas">
-      <div class="tarjeta" data-a="up" data-t="12.2"><div class="barra"></div><b>Movilidad</b><span>Cómo te estás moviendo hoy.</span></div>
-      <div class="tarjeta" data-a="up" data-t="12.7"><div class="barra"></div><b>Dolor</b><span>Qué te molesta y desde cuándo.</span></div>
-    </div>
-  </section>
+<!-- C · Paso 1: paciente en el sofá elige en el celular -->
+<section class="escena" data-ini="10.5" data-fin="17">
+  <div class="texto">
+    <div class="kicker" data-a="up" data-t="10.8">Paso 1</div>
+    <h2 class="titular" data-a="up" data-t="11.1">Eliges: <em>movilidad</em> o <em>dolor.</em></h2>
+    <p class="apoyo" data-a="up" data-t="12.2">Desde el celular o el computador.</p>
+  </div>
+  <div class="ilus"><svg viewBox="0 0 900 900">
+    <g clip-path="url(#clipVista)"><g id="cWide">
+      <line x1="80" y1="752" x2="820" y2="752" stroke="#B7DDE1" stroke-width="4"/>
+      <rect x="190" y="700" width="22" height="52" fill="#0A2832"/><rect x="688" y="700" width="22" height="52" fill="#0A2832"/>
+      <rect x="140" y="420" width="620" height="240" rx="44" fill="#B6E8EC"/>
+      <rect x="170" y="600" width="560" height="110" rx="26" fill="#DDF5F7" stroke="#B7DDE1" stroke-width="3"/>
+      <rect x="96" y="520" width="110" height="200" rx="44" fill="#B6E8EC"/><rect x="694" y="520" width="110" height="200" rx="44" fill="#B6E8EC"/>
+      <rect x="380" y="560" width="220" height="70" rx="35" fill="#0A2832"/>
+      <rect x="372" y="580" width="64" height="180" rx="30" fill="#0A2832"/>
+      <rect x="340" y="738" width="98" height="30" rx="15" fill="#0E7080"/>
+      <rect x="470" y="360" width="140" height="260" rx="56" fill="#2CB6C4"/>
+      <rect x="522" y="300" width="30" height="70" fill="#E7BFA0"/>
+      <g id="cCabeza"><circle cx="535" cy="275" r="50" fill="#E7BFA0"/><path d="M486 288 Q478 214 538 214 Q594 216 588 290 Q586 250 552 246 Q520 244 500 262 Q490 272 486 288Z" fill="#0A2832"/></g>
+      <rect x="512" y="380" width="40" height="110" rx="20" fill="#0E7080"/>
+      <rect x="410" y="452" width="142" height="40" rx="20" fill="#0E7080"/>
+      <g transform="rotate(-12 418 438)"><rect x="392" y="388" width="54" height="96" rx="10" fill="#0A2832"/><rect id="cPantallita" x="398" y="398" width="42" height="72" rx="5" fill="#DDF5F7"/></g>
+      <circle cx="416" cy="472" r="20" fill="#E7BFA0"/>
+      <g id="cChip0"><rect x="-90" y="-28" width="180" height="56" rx="28" fill="#fff" stroke="#2CB6C4" stroke-width="3"/><text text-anchor="middle" y="9" font-size="24" font-weight="700" fill="#0A2832">Movilidad</text></g>
+      <g id="cChip1"><rect x="-70" y="-28" width="140" height="56" rx="28" fill="#0A2832"/><text text-anchor="middle" y="9" font-size="24" font-weight="700" fill="#fff">Dolor</text></g>
+    </g></g>
+    <g id="cClose" opacity="0">
+      <g class="telefono"></g>
+      <g clip-path="url(#clipPantalla)">
+        <text x="306" y="140" font-size="18" font-weight="600" fill="#0E7080">Evaluación gratuita</text>
+        <text x="306" y="205" font-size="34" font-weight="750" fill="#0A2832">¿Qué quieres</text>
+        <text x="306" y="246" font-size="34" font-weight="750" fill="#0A2832">evaluar?</text>
+        <g id="cOp0"><rect x="306" y="300" width="288" height="110" rx="20" fill="#F8FBFB" stroke="#B7DDE1" stroke-width="2"/><text x="332" y="352" font-size="28" font-weight="700" fill="#0A2832">Movilidad</text><text x="332" y="384" font-size="17" fill="#0E7080">Cómo te mueves</text></g>
+        <g id="cOp1"><rect class="fondo" x="306" y="430" width="288" height="110" rx="20" fill="#F8FBFB" stroke="#B7DDE1" stroke-width="2"/><text class="t1" x="332" y="482" font-size="28" font-weight="700" fill="#0A2832">Dolor</text><text class="t2" x="332" y="514" font-size="17" fill="#0E7080">Qué te molesta</text></g>
+        <circle id="cRipple" cx="450" cy="485" r="0" fill="#2CB6C4" opacity="0"/>
+      </g>
+      <g class="dedo" id="cDedo"></g>
+    </g>
+  </svg></div>
+</section>
 
-  <!-- 4 · Pasos -->
-  <section class="escena" data-ini="16.6" data-fin="23.4">
-    <div class="fondo-palabra" data-a="fade" data-t="16.6" style="font-size:calc(var(--u)*44); right:-6%; top:-10%;">1·2·3</div>
-    <div class="kicker" data-a="up" data-t="16.9">Así funciona</div>
-    <div>
-      <div class="paso" data-a="up" data-t="17.3"><span class="n">1</span><span class="t">Eliges movilidad o dolor.</span></div>
-      <div class="paso" data-a="up" data-t="18.5"><span class="n">2</span><span class="t">Respondes a tu ritmo.</span></div>
-      <div class="paso" data-a="up" data-t="19.7"><span class="n">3</span><span class="t">Conoces tu punto de partida real.</span></div>
-    </div>
-  </section>
+<!-- D · Paso 2: responde en vivo -->
+<section class="escena" data-ini="17" data-fin="25">
+  <div class="texto">
+    <div class="kicker" data-a="up" data-t="17.1">Paso 2</div>
+    <h2 class="titular" data-a="up" data-t="17.3">Respondes a tu <em>ritmo.</em></h2>
+    <p class="apoyo" data-a="up" data-t="18.2">Dónde te molesta, cuánto y desde cuándo.</p>
+  </div>
+  <div class="ilus"><svg viewBox="0 0 900 900">
+    <g class="telefono"></g>
+    <g clip-path="url(#clipPantalla)">
+      <rect x="306" y="104" width="288" height="8" rx="4" fill="#DDF5F7"/>
+      <rect id="dBarra" x="306" y="104" width="0" height="8" rx="4" fill="#2CB6C4"/>
+      <g id="dPag1">
+        <text x="306" y="170" font-size="30" font-weight="750" fill="#0A2832">¿Dónde te molesta?</text>
+        <g fill="#DDF5F7" stroke="#B7DDE1" stroke-width="3">
+          <circle cx="450" cy="232" r="28"/>
+          <rect x="386" y="270" width="24" height="126" rx="12"/><rect x="490" y="270" width="24" height="126" rx="12"/>
+          <rect x="414" y="264" width="72" height="140" rx="24"/>
+          <rect x="418" y="396" width="30" height="150" rx="15"/><rect x="452" y="396" width="30" height="150" rx="15"/>
+        </g>
+        <circle id="dZonaAnillo" cx="450" cy="378" r="0" fill="none" stroke="#2CB6C4" stroke-width="5"/>
+        <circle id="dZona" cx="450" cy="378" r="0" fill="#2CB6C4" opacity=".85"/>
+        <g id="dChip"><rect x="350" y="566" width="200" height="46" rx="23" fill="#0A2832"/><text x="450" y="596" text-anchor="middle" font-size="20" font-weight="650" fill="#fff">Zona lumbar</text></g>
+        <text x="306" y="664" font-size="19" font-weight="650" fill="#0A2832">Intensidad</text>
+        <rect x="306" y="684" width="288" height="10" rx="5" fill="#DDF5F7"/>
+        <rect id="dSliderFill" x="306" y="684" width="0" height="10" rx="5" fill="#2CB6C4"/>
+        <circle id="dThumb" cx="306" cy="689" r="17" fill="#fff" stroke="#2CB6C4" stroke-width="5"/>
+        <text x="306" y="730" font-size="16" fill="#0E7080">0</text><text x="594" y="730" text-anchor="end" font-size="16" fill="#0E7080">10</text>
+      </g>
+      <g id="dPag2">
+        <text x="306" y="170" font-size="30" font-weight="750" fill="#0A2832">¿Desde cuándo</text>
+        <text x="306" y="208" font-size="30" font-weight="750" fill="#0A2832">te molesta?</text>
+        <g id="dOp0"><rect x="306" y="262" width="288" height="80" rx="18" fill="#F8FBFB" stroke="#B7DDE1" stroke-width="2"/><circle cx="340" cy="302" r="11" fill="none" stroke="#B7DDE1" stroke-width="3"/><text x="364" y="309" font-size="19" font-weight="600" fill="#0A2832">Menos de 6 semanas</text></g>
+        <g id="dOp1"><rect x="306" y="360" width="288" height="80" rx="18" fill="#F8FBFB" stroke="#B7DDE1" stroke-width="2"/><circle cx="340" cy="400" r="11" fill="none" stroke="#B7DDE1" stroke-width="3"/><text x="364" y="407" font-size="19" font-weight="600" fill="#0A2832">6 semanas a 3 meses</text></g>
+        <g id="dOp2"><rect class="fondo" x="306" y="458" width="288" height="80" rx="18" fill="#F8FBFB" stroke="#B7DDE1" stroke-width="2"/><circle class="radio" cx="340" cy="498" r="11" fill="none" stroke="#B7DDE1" stroke-width="3"/><text class="t1" x="364" y="505" font-size="19" font-weight="600" fill="#0A2832">Más de 3 meses</text></g>
+        <circle id="dRipple" cx="450" cy="498" r="0" fill="#2CB6C4" opacity="0"/>
+      </g>
+    </g>
+    <g class="dedo" id="dDedo"></g>
+  </svg></div>
+</section>
 
-  <!-- 5 · Prudencia -->
-  <section class="escena" data-ini="23.4" data-fin="28.2">
-    <div class="linea" data-a="grow" data-t="23.6" style="width:calc(var(--u)*24); margin-bottom:calc(var(--u)*5);"></div>
-    <h2 class="titular" data-a="up" data-t="23.8">No reemplaza<br>una consulta.</h2>
-    <p class="apoyo" data-a="up" data-t="25.0">Te ayuda a dar el primer paso con información, no con suposiciones.</p>
-  </section>
+<!-- E · Otra paciente: movilidad en el computador -->
+<section class="escena" data-ini="25" data-fin="30.5">
+  <div class="texto">
+    <div class="kicker" data-a="up" data-t="25.3">También movilidad</div>
+    <h2 class="titular" data-a="up" data-t="25.6">Cómo te mueves <em>hoy.</em></h2>
+    <p class="apoyo" data-a="up" data-t="26.5">Preguntas simples sobre tu día a día.</p>
+  </div>
+  <div class="ilus"><svg viewBox="0 0 900 900">
+    <rect x="110" y="110" width="680" height="440" rx="22" fill="#0A2832"/>
+    <rect x="132" y="132" width="636" height="392" rx="8" fill="#fff"/>
+    <rect x="132" y="132" width="636" height="8" fill="#DDF5F7"/>
+    <rect id="eBarra" x="132" y="132" width="0" height="8" fill="#2CB6C4"/>
+    <path d="M60 560 L840 560 L800 596 L100 596Z" fill="#B7DDE1"/>
+    <rect x="380" y="560" width="140" height="12" rx="6" fill="#0E7080"/>
+    <g id="eContenido" clip-path="url(#clipLaptop)">
+      <rect x="170" y="166" width="140" height="38" rx="19" fill="#DDF5F7"/><text x="240" y="192" text-anchor="middle" font-size="17" font-weight="700" fill="#0E7080">Movilidad</text>
+      <text x="170" y="246" font-size="27" font-weight="750" fill="#0A2832">¿Puedes agacharte a recoger</text>
+      <text x="170" y="280" font-size="27" font-weight="750" fill="#0A2832">algo del suelo?</text>
+      <g id="eOp0"><rect x="170" y="306" width="560" height="54" rx="14" fill="#F8FBFB" stroke="#B7DDE1" stroke-width="2"/><text x="200" y="340" font-size="20" font-weight="600" fill="#0A2832">Sin molestia</text></g>
+      <g id="eOp1"><rect class="fondo" x="170" y="372" width="560" height="54" rx="14" fill="#F8FBFB" stroke="#B7DDE1" stroke-width="2"/><text class="t1" x="200" y="406" font-size="20" font-weight="600" fill="#0A2832">Con algo de molestia</text></g>
+      <g id="eOp2"><rect x="170" y="438" width="560" height="54" rx="14" fill="#F8FBFB" stroke="#B7DDE1" stroke-width="2"/><text x="200" y="472" font-size="20" font-weight="600" fill="#0A2832">Me cuesta bastante</text></g>
+      <circle id="eRipple" cx="470" cy="399" r="0" fill="#2CB6C4" opacity="0"/>
+    </g>
+    <g id="eCursor"><path d="M0 0 L0 40 L10 31 L18 49 L26 45 L18 28 L32 28Z" fill="#0A2832" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></g>
+    <!-- paciente de espaldas -->
+    <g id="ePersona">
+      <rect x="40" y="740" width="380" height="260" rx="130" fill="#0E7080"/>
+      <rect x="208" y="676" width="44" height="80" fill="#E7BFA0"/>
+      <circle cx="182" cy="640" r="16" fill="#E7BFA0"/><circle cx="278" cy="640" r="16" fill="#E7BFA0"/>
+      <circle cx="230" cy="626" r="70" fill="#C7D3D6"/>
+      <path d="M170 600 Q230 560 290 600" fill="none" stroke="#B0C1C5" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </svg></div>
+</section>
 
-  <!-- 6 · Llamado -->
-  <section class="escena oscura" data-ini="28.2" data-fin="34">
-    <div class="fondo-palabra" data-a="fade" data-t="28.2" style="font-size:calc(var(--u)*36); right:-4%; bottom:-6%;">empieza</div>
-    <div class="kicker" data-a="up" data-t="28.4">Tu siguiente paso</div>
-    <h2 class="titular" data-a="up" data-t="28.7">Haz tu evaluación<br><em>gratuita.</em></h2>
-    <div class="url" data-a="up" data-t="29.8">sebamad.cl</div>
-    <div class="firma" data-a="fade" data-t="30.6">Sebastián · SebaMad</div>
-  </section>
+<!-- F · Paso 3: resultado -->
+<section class="escena" data-ini="30.5" data-fin="35.5">
+  <div class="texto">
+    <div class="kicker" data-a="up" data-t="30.8">Paso 3</div>
+    <h2 class="titular" data-a="up" data-t="31.1">Conoces tu punto de partida <em>real.</em></h2>
+    <p class="apoyo" data-a="up" data-t="32.4">No reemplaza una consulta: te prepara para ella.</p>
+  </div>
+  <div class="ilus"><svg viewBox="0 0 900 900">
+    <g class="telefono"></g>
+    <g clip-path="url(#clipPantalla)">
+      <rect x="306" y="104" width="288" height="8" rx="4" fill="#2CB6C4"/>
+      <circle id="fCirculo" cx="450" cy="230" r="58" fill="none" stroke="#2CB6C4" stroke-width="9" stroke-dasharray="365" stroke-dashoffset="365" transform="rotate(-90 450 230)"/>
+      <path id="fCheck" d="M422 232 L442 252 L480 210" fill="none" stroke="#0A2832" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="90" stroke-dashoffset="90"/>
+      <text id="fTitulo" x="450" y="350" text-anchor="middle" font-size="30" font-weight="750" fill="#0A2832">Tu punto de partida</text>
+      <g id="fFila0"><rect x="306" y="390" width="288" height="66" rx="16" fill="#F8FBFB" stroke="#B7DDE1" stroke-width="2"/><circle cx="338" cy="423" r="14" fill="#2CB6C4"/><path d="M331 423 L336 428 L345 418" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><text x="364" y="430" font-size="18" font-weight="600" fill="#0A2832">Qué te está pasando hoy</text></g>
+      <g id="fFila1"><rect x="306" y="470" width="288" height="66" rx="16" fill="#F8FBFB" stroke="#B7DDE1" stroke-width="2"/><circle cx="338" cy="503" r="14" fill="#2CB6C4"/><path d="M331 503 L336 508 L345 498" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><text x="364" y="510" font-size="18" font-weight="600" fill="#0A2832">Qué conviene revisar</text></g>
+      <g id="fFila2"><rect x="306" y="550" width="288" height="66" rx="16" fill="#F8FBFB" stroke="#B7DDE1" stroke-width="2"/><circle cx="338" cy="583" r="14" fill="#2CB6C4"/><path d="M331 583 L336 588 L345 578" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><text x="364" y="590" font-size="18" font-weight="600" fill="#0A2832">Tu siguiente paso</text></g>
+      <g id="fBoton"><rect x="306" y="660" width="288" height="70" rx="35" fill="#0A2832"/><text x="450" y="703" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">Ver siguiente paso</text></g>
+    </g>
+    <g id="fChispas"></g>
+  </svg></div>
+</section>
 
-  <div id="progreso"></div>
+<!-- G · Llamado -->
+<section class="escena oscura" data-ini="35.5" data-fin="42">
+  <div class="texto">
+    <div class="kicker" data-a="up" data-t="35.8">Tu siguiente paso</div>
+    <h2 class="titular" data-a="up" data-t="36.1">Haz tu evaluación <em>gratuita.</em></h2>
+    <div class="url" data-a="up" data-t="37.0">sebamad.cl</div>
+    <div class="firma" data-a="up" data-t="37.6">Sebastián · SebaMad</div>
+  </div>
+  <div class="ilus"><svg viewBox="0 0 900 900">
+    <g id="gVentana">
+      <rect x="60" y="170" width="780" height="560" rx="20" fill="#F8FBFB"/>
+      <path d="M60 190 Q60 170 80 170 L820 170 Q840 170 840 190 L840 236 L60 236Z" fill="#DDF5F7"/>
+      <circle cx="96" cy="203" r="8" fill="#B7DDE1"/><circle cx="122" cy="203" r="8" fill="#B7DDE1"/><circle cx="148" cy="203" r="8" fill="#B7DDE1"/>
+      <rect x="190" y="186" width="600" height="34" rx="17" fill="#fff"/>
+      <text id="gUrl" x="214" y="209" font-size="18" font-weight="600" fill="#0A2832"></text>
+      <rect id="gCaret" x="0" y="193" width="2.5" height="21" fill="#0A2832"/>
+      <g id="gPagina">
+        <text x="110" y="330" font-size="46" font-weight="800" fill="#0A2832">Evaluación gratuita</text>
+        <text x="110" y="378" font-size="23" fill="#0E7080">Movilidad o dolor</text>
+        <rect x="110" y="420" width="250" height="110" rx="18" fill="#fff" stroke="#B7DDE1" stroke-width="2"/><rect x="134" y="446" width="60" height="8" fill="#2CB6C4"/><text x="134" y="496" font-size="24" font-weight="700" fill="#0A2832">Movilidad</text>
+        <rect x="380" y="420" width="250" height="110" rx="18" fill="#fff" stroke="#B7DDE1" stroke-width="2"/><rect x="404" y="446" width="60" height="8" fill="#2CB6C4"/><text x="404" y="496" font-size="24" font-weight="700" fill="#0A2832">Dolor</text>
+        <g id="gBoton"><rect x="110" y="580" width="360" height="76" rx="38" fill="#2CB6C4"/><text x="290" y="627" text-anchor="middle" font-size="23" font-weight="750" fill="#0A2832">Hacer mi evaluación</text></g>
+        <circle id="gRipple" cx="290" cy="618" r="0" fill="#fff" opacity="0"/>
+      </g>
+    </g>
+    <g id="gCursor"><path d="M0 0 L0 40 L10 31 L18 49 L26 45 L18 28 L32 28Z" fill="#0A2832" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></g>
+  </svg></div>
+</section>
+
+<svg width="0" height="0" style="position:absolute"><defs><clipPath id="clipVista"><rect x="0" y="0" width="900" height="900"/></clipPath><clipPath id="clipLaptop"><rect x="132" y="132" width="636" height="392" rx="8"/></clipPath><clipPath id="clipPantalla"><rect x="278" y="80" width="344" height="740" rx="30"/></clipPath></defs></svg>
+<div class="wipe" id="wipe1"></div><div class="wipe" id="wipe2"></div>
+<div id="progreso"></div>
 </div>
 
 <script>
-  const params = new URLSearchParams(location.search);
-  if (params.get('formato') === 'vertical') document.documentElement.classList.add('v');
-  const DURACION = 34;
-  const FUNDIDO = 0.45;
-  const clamp = (x) => Math.max(0, Math.min(1, x));
-  const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
-  const escenas = [...document.querySelectorAll('.escena')];
-  const elementos = [...document.querySelectorAll('[data-a]')];
+const params = new URLSearchParams(location.search);
+if (params.get('formato') === 'vertical') document.documentElement.classList.add('v');
+const DURACION = 42;
+const CORTES = [5, 10.5, 25, 30.5, 35.5];   // transiciones con barrido (17 es continuidad del celular)
 
-  function render(t) {
-    for (const e of escenas) {
-      const ini = +e.dataset.ini, fin = +e.dataset.fin;
-      const esUltima = e === escenas[escenas.length - 1];
-      let o = 0;
-      if (t >= ini && t < fin) o = esUltima ? 1 : clamp((fin - t) / FUNDIDO);
-      if (ini === 0) o = Math.min(o, 1);
-      e.style.opacity = o;
-    }
-    for (const el of elementos) {
-      const p = ease((t - +el.dataset.t) / 0.8);
-      switch (el.dataset.a) {
-        case 'up':   el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * 40}px)`; break;
-        case 'fade': el.style.opacity = p; el.style.transform = `translateX(${(1 - p) * -30}px)`; break;
-        case 'wipe': el.style.clipPath = `inset(0 ${(1 - p) * 100}% 0 0)`; break;
-        case 'grow': el.style.transform = el.classList.contains('linea') ? `scaleX(${p})` : `scaleY(${p})`; el.style.transformOrigin = el.classList.contains('linea') ? 'left center' : 'top center'; break;
-      }
-    }
-    document.getElementById('progreso').style.width = `${clamp(t / DURACION) * 100}%`;
-  }
-  window.render = render;
-  window.DURACION = DURACION;
+// Plantillas compartidas
+const TELEFONO = `<rect x="258" y="38" width="384" height="824" rx="54" fill="#0A2832"/>
+  <rect x="278" y="80" width="344" height="740" rx="30" fill="#fff"/>
+  <rect x="410" y="54" width="80" height="12" rx="6" fill="#0E7080"/>`;
+const DEDO = `<g transform="rotate(-18)"><rect x="-27" y="-6" width="54" height="320" rx="27" fill="#E7BFA0"/>
+  <rect x="-15" y="0" width="30" height="34" rx="13" fill="#F4DCCB"/><rect x="-27" y="150" width="54" height="170" fill="#0E7080"/></g>`;
+document.querySelectorAll('.telefono').forEach(g => g.innerHTML = TELEFONO);
+document.querySelectorAll('.dedo').forEach(g => g.innerHTML = DEDO);
+document.getElementById('bOndas').innerHTML = [0,1,2].map(i =>
+  `<path id="bOnda${i}" d="M330 0 Q450 80 570 0" fill="none" stroke="#2CB6C4" stroke-width="7" stroke-linecap="round"/>`).join('');
+document.getElementById('fChispas').innerHTML = Array.from({length: 10}, (_, i) =>
+  `<rect id="fCh${i}" width="14" height="14" fill="${['#2CB6C4','#B6E8EC','#0E7080'][i % 3]}"/>`).join('');
 
-  // Vista previa: ?t=12 congela un instante; sin parámetro se reproduce en bucle.
-  if (params.has('t')) render(+params.get('t'));
-  else if (!params.has('render')) {
-    const t0 = performance.now();
-    (function loop() { render(((performance.now() - t0) / 1000) % DURACION); requestAnimationFrame(loop); })();
+// Utilidades
+const $ = (id) => document.getElementById(id);
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const out = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const inOut = (x) => { x = clamp(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
+const back = (x) => { x = clamp(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const tw = (t, a, b, f = out) => f((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+const attr = (id, o) => { const el = $(id); for (const k in o) el.setAttribute(k, o[k]); };
+function ruta(t, k) { // keyframes [[t,x,y]] con ease in-out
+  if (t <= k[0][0]) return k[0].slice(1);
+  for (let i = 0; i < k.length - 1; i++) if (t < k[i+1][0]) {
+    const p = inOut((t - k[i][0]) / (k[i+1][0] - k[i][0]));
+    return k[i].slice(1).map((v, j) => lerp(v, k[i+1][j+1], p));
   }
+  return k[k.length-1].slice(1);
+}
+const pop = (id, t, t0, x, y) => { const s = back((t - t0) / 0.5); attr(id, { transform: `translate(${x} ${y}) scale(${Math.max(0, s)})`, opacity: clamp((t - t0) / 0.2) }); };
+const ripple = (id, t, t0, r = 150) => { const p = clamp((t - t0) / 0.6); attr(id, { r: out(p) * r, opacity: p > 0 && p < 1 ? .35 * (1 - p) : 0 }); };
+function seleccionar(gid, on) {
+  const g = $(gid); const f = g.querySelector('.fondo'); const r = g.querySelector('.radio');
+  f.setAttribute('fill', on ? '#2CB6C4' : '#F8FBFB'); f.setAttribute('stroke', on ? '#2CB6C4' : '#B7DDE1');
+  if (r) { r.setAttribute('fill', on ? '#0A2832' : 'none'); r.setAttribute('stroke', on ? '#0A2832' : '#B7DDE1'); }
+}
+const dedo = (id, t, k, taps = []) => {
+  const [x, y] = ruta(t, k); let s = 1;
+  for (const tt of taps) if (t > tt - .12 && t < tt + .18) s = .9;
+  attr(id, { transform: `translate(${x} ${y}) scale(${s})` });
+};
+
+const escenas = [...document.querySelectorAll('.escena')];
+const animados = [...document.querySelectorAll('[data-a]')];
+
+function render(t) {
+  for (const e of escenas) e.style.visibility = (t >= +e.dataset.ini && t < +e.dataset.fin) ? 'visible' : 'hidden';
+  for (const el of animados) {
+    const p = out((t - +el.dataset.t) / 0.7);
+    el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * 36}px)`;
+  }
+  // barridos digitales
+  let x1 = -101, x2 = -101;
+  for (const c of CORTES) if (Math.abs(t - c) < .5) { x1 = lerp(-101, 101, inOut((t - c + .42) / .84)); x2 = lerp(-101, 101, inOut((t - c + .34) / .84)); }
+  $('wipe1').style.transform = `translateX(${x1}%)`; $('wipe2').style.transform = `translateX(${x2}%)`;
+  $('puntos').style.transform = `translate(${(t * 6) % 44}px, ${(t * 3) % 44}px)`;
+
+  // A · dolor y dudas
+  attr('aCuerpo', { transform: `rotate(${Math.sin(t * 1.6) * 1.2} 450 860)` });
+  attr('aCabeza', { transform: `rotate(${Math.sin(t * 1.6 + 1) * 3} 450 250)` });
+  attr('aBrazoL', { transform: `rotate(${Math.sin(t * 1.6) * 3} 359 330)` });
+  document.querySelectorAll('#aDolor .ring').forEach((r, i) => { const p = (t * .9 + i * .5) % 1; r.setAttribute('r', 12 + p * 70); r.setAttribute('opacity', 1 - p); });
+  [[1.4, 210, 190], [1.9, 690, 120], [2.4, 700, 300]].forEach(([t0, x, y], i) => pop('aChip' + i, t, t0, x, y + Math.sin(t * 2 + i) * 8));
+
+  // B · alarma
+  for (let i = 0; i < 3; i++) { const p = (t * .8 + i / 3) % 1; attr('bOnda' + i, { transform: `translate(450 ${250 + p * 260}) scale(${.5 + p * 1.6} ${.5 + p * 1.2}) translate(-450 0)`, opacity: (1 - p) * clamp((t - 5.2) / .4) }); }
+  attr('bLed', { opacity: Math.sin(t * 9) > 0 ? 1 : .25 });
+  { const [x, y] = ruta(t, [[7.4, 1000, 520], [8.4, 560, 300], [10.5, 540, 290]]); attr('bLupa', { transform: `translate(${x} ${y})` }); }
+
+  // C · sofá → zoom al celular
+  attr('cCabeza', { transform: `rotate(${10 + Math.sin(t * 2) * 2} 535 320)` });
+  attr('cPantallita', { fill: Math.sin(t * 6) > 0 ? '#DDF5F7' : '#B6E8EC' });
+  { const [x, y] = ruta(t, [[10.9, 420, 420], [11.8, 300, 230], [13, 290, 210]]); pop('cChip0', t, 10.9, x, y); }
+  { const [x, y] = ruta(t, [[11.3, 420, 420], [12.2, 560, 160], [13, 560, 150]]); pop('cChip1', t, 11.3, x, y); }
+  { const z = tw(t, 12.1, 13.0, inOut); const s = 1 + z * 4;
+    attr('cWide', { transform: `translate(418 438) scale(${s}) translate(-418 -438)`, opacity: 1 - tw(t, 12.6, 13.0, inOut) });
+    const c = tw(t, 12.6, 13.1); attr('cClose', { opacity: c, transform: `translate(450 450) scale(${.8 + .2 * c}) translate(-450 -450)` }); }
+  dedo('cDedo', t, [[13.2, 760, 1100], [14.1, 450, 490], [14.7, 450, 490], [15.6, 760, 1100]], [14.3]);
+  seleccionar('cOp1', t >= 14.35);
+  $('cOp1').querySelector('.t2').setAttribute('fill', t >= 14.35 ? '#0A2832' : '#0E7080');
+  ripple('cRipple', t, 14.35);
+
+  // D · responde en vivo
+  attr('dBarra', { width: 288 * lerp(lerp(1/3, .5, tw(t, 17.2, 18)), .75, tw(t, 21.2, 21.9)) });
+  { const p = tw(t, 21.1, 21.7, inOut);
+    attr('dPag1', { transform: `translate(${lerp(400, 0, tw(t, 17, 17.5, inOut)) - 400 * p} 0)` });
+    attr('dPag2', { transform: `translate(${400 - 400 * p} 0)` }); }
+  { const z = tw(t, 18.65, 19.0, back); attr('dZona', { r: 26 * z });
+    const p = t > 18.65 ? ((t - 18.65) * .9) % 1 : 0; attr('dZonaAnillo', { r: 26 + p * 40, opacity: t > 18.65 ? 1 - p : 0 }); }
+  pop('dChip', t, 19.0, 0, 0);
+  const v = tw(t, 19.7, 20.6, inOut) * .6; attr('dThumb', { cx: 306 + 288 * v }); attr('dSliderFill', { width: 288 * v });
+  dedo('dDedo', t, [[17.4, 780, 1100], [18.4, 452, 382], [18.9, 452, 382], [19.6, 308, 692], [20.6, 479, 692], [21.0, 780, 1100], [22.4, 450, 505], [23.2, 450, 505], [23.9, 780, 1100]], [18.6, 22.65]);
+  seleccionar('dOp2', t >= 22.7);
+  $('dOp2').querySelector('.t1').setAttribute('font-weight', t >= 22.7 ? 750 : 600);
+  ripple('dRipple', t, 22.7);
+
+  // E · computador
+  attr('eBarra', { width: 636 * lerp(.4, .65, tw(t, 28.2, 29)) });
+  { const [x, y] = ruta(t, [[25.3, 820, 760], [26.6, 620, 250], [27.4, 470, 397], [28.4, 470, 397], [29.4, 640, 560]]); attr('eCursor', { transform: `translate(${x} ${y})` }); }
+  seleccionar('eOp1', t >= 27.75); ripple('eRipple', t, 27.75, 110);
+  attr('ePersona', { transform: `translate(0 ${Math.sin(t * 1.4) * 4}) rotate(${t > 27.6 && t < 28.2 ? -2 : 0} 230 900)` });
+
+  // F · resultado
+  attr('fCirculo', { 'stroke-dashoffset': 365 * (1 - tw(t, 30.8, 31.6, inOut)) });
+  attr('fCheck', { 'stroke-dashoffset': 90 * (1 - tw(t, 31.4, 31.9)) });
+  attr('fTitulo', { opacity: tw(t, 31.6, 32) });
+  for (let i = 0; i < 3; i++) { const p = tw(t, 32 + i * .35, 32.5 + i * .35); attr('fFila' + i, { opacity: p, transform: `translate(${(1 - p) * 60} 0)` }); }
+  { const p = tw(t, 33.2, 33.7, back); attr('fBoton', { opacity: clamp((t - 33.2) / .2), transform: `translate(450 695) scale(${p}) translate(-450 -695)` }); }
+  for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2, p = tw(t, 31.6, 32.8); const d = 70 + p * 160;
+    attr('fCh' + i, { x: 443 + Math.cos(a) * d, y: 223 + Math.sin(a) * d, opacity: t > 31.6 ? (1 - p) : 0, transform: `rotate(${p * 180} ${450 + Math.cos(a) * d} ${230 + Math.sin(a) * d})` }); }
+
+  // G · navegador
+  { const p = tw(t, 35.6, 36.3, back); attr('gVentana', { transform: `translate(450 450) scale(${.85 + .15 * p}) translate(-450 -450)`, opacity: clamp((t - 35.5) / .3) }); }
+  const url = 'sebamad.cl'; const n = Math.floor(clamp((t - 36.3) / 1.0) * url.length);
+  $('gUrl').textContent = url.slice(0, n);
+  attr('gCaret', { x: 216 + $('gUrl').getComputedTextLength(), opacity: Math.sin(t * 10) > 0 && t < 37.6 ? 1 : 0 });
+  { const p = tw(t, 37.5, 38.0); attr('gPagina', { opacity: p, transform: `translate(0 ${(1 - p) * 24})` }); }
+  { const [x, y] = ruta(t, [[37.6, 900, 820], [38.8, 300, 625], [42, 300, 625]]); attr('gCursor', { transform: `translate(${x} ${y})` }); }
+  { const s = t > 39 ? 1 + Math.max(0, Math.sin((t - 39) * 4)) * .04 : 1; attr('gBoton', { transform: `translate(290 618) scale(${t > 38.95 && t < 39.1 ? .95 : s}) translate(-290 -618)` }); }
+  ripple('gRipple', t, 39.05, 220);
+
+  $('progreso').style.width = `${clamp(t / DURACION) * 100}%`;
+}
+window.render = render;
+window.DURACION = DURACION;
+
+if (params.has('t')) render(+params.get('t'));
+else if (!params.has('render')) {
+  const t0 = performance.now();
+  (function loop() { render(((performance.now() - t0) / 1000) % DURACION); requestAnimationFrame(loop); })();
+} else render(0);
 </script>
 </body>
 </html>

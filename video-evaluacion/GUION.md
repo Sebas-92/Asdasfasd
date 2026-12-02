@@ -5,16 +5,17 @@
 - **A quién le habla:** personas con dolor o problemas de movilidad que no saben por dónde empezar.
 - **Llamado a la acción (uno solo):** hacer la evaluación gratuita en sebamad.cl.
 - **Respaldo:** la analogía del dolor como alarma es un recurso educativo (coherente con la educación en neurociencia del dolor), no una afirmación diagnóstica.
-- **Formato:** 34 s, sin audio (la web reproduce en silencio por defecto); todo el mensaje está en pantalla.
+- **Formato:** 42 s, sin audio (la web reproduce en silencio por defecto). Ilustración 2D plana con estética digital: pacientes usando la evaluación en vivo (toques, selecciones, barra de progreso) y barridos de transición en calipso y marino.
 
-| Tiempo | Escena | Texto en pantalla |
-|---|---|---|
-| 0–4,6 s | Gancho (fondo claro, palabra «dolor» de fondo) | EVALUACIÓN GRATUITA · ¿Te duele y no sabes por dónde **empezar?** |
-| 4,6–10,4 s | Analogía (fondo marino) | El dolor es una **alarma.** · Antes de apagarla, conviene entender qué la está activando. |
-| 10,4–16,6 s | Qué es | Tu evaluación gratuita · **Movilidad**: cómo te estás moviendo hoy · **Dolor**: qué te molesta y desde cuándo |
-| 16,6–23,4 s | Cómo funciona | 1 Eliges movilidad o dolor · 2 Respondes a tu ritmo · 3 Conoces tu punto de partida real |
-| 23,4–28,2 s | Prudencia clínica | No reemplaza una consulta. · Te ayuda a dar el primer paso con información, no con suposiciones. |
-| 28,2–34 s | Llamado (fondo marino) | Haz tu evaluación **gratuita.** · sebamad.cl · Sebastián · SebaMad |
+| Tiempo | Escena | Animación | Texto en pantalla |
+|---|---|---|---|
+| 0–5 s | Gancho | Paciente de pie con la mano en la zona lumbar; pulso calipso en el punto de dolor; aparecen burbujas «¿Reposo?», «¿Ejercicio?», «¿Esperar?» | ¿Te duele y no sabes por dónde **empezar?** |
+| 5–10,5 s | Analogía (fondo marino) | Alarma de humo emitiendo ondas; entra una lupa con «?» | El dolor es una **alarma.** Antes de apagarla, conviene entender qué la está activando. |
+| 10,5–17 s | Paso 1 | Paciente en el sofá con el celular; salen las opciones; zoom a la pantalla y el dedo toca «Dolor» | Eliges: **movilidad** o **dolor.** Desde el celular o el computador. |
+| 17–25 s | Paso 2 | En la pantalla: toca la zona lumbar en el mapa corporal, desliza la intensidad y elige «Más de 3 meses»; la barra de progreso avanza | Respondes a tu **ritmo.** Dónde te molesta, cuánto y desde cuándo. |
+| 25–30,5 s | Movilidad | Paciente mayor de espaldas frente al computador; el cursor elige «Con algo de molestia» | Cómo te mueves **hoy.** Preguntas simples sobre tu día a día. |
+| 30,5–35,5 s | Paso 3 | Se dibuja un check, aparecen tres resultados y el botón «Ver siguiente paso» | Conoces tu punto de partida **real.** No reemplaza una consulta: te prepara para ella. |
+| 35,5–42 s | Llamado (fondo marino) | Navegador: se escribe «sebamad.cl», carga la página y el cursor presiona «Hacer mi evaluación» | Haz tu evaluación **gratuita.** sebamad.cl · Sebastián · SebaMad |
 
 ## Archivos
 
@@ -40,5 +41,6 @@ Pon el botón real de la evaluación justo debajo del video: el video invita, el
 
 ## Verificar antes de publicar
 
-- Que los pasos «Eliges movilidad o dolor / Respondes a tu ritmo / Conoces tu punto de partida real» describan cómo funciona hoy la evaluación en sebamad.cl.
+- Las pantallas son ilustrativas: confirma que se parecen a tu evaluación real (mapa corporal, escala de intensidad 0–10, pregunta de duración, pregunta de movilidad, resumen final con «Qué te está pasando hoy / Qué conviene revisar / Tu siguiente paso»). Si alguna no existe, se cambia el texto en `composicion.html`.
+- Los textos de los botones («Ver siguiente paso», «Hacer mi evaluación») deben coincidir con los de tu web.
 - Que la evaluación siga siendo gratuita.

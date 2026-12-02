@@ -45,7 +45,7 @@ for (const f of lista) {
   await fin;
 
   // Póster (fotograma del llamado a la acción) para usar como portada en la web.
-  await page.evaluate(() => window.render(32));
+  await page.evaluate(() => window.render(40));
   await page.screenshot({ path: path.join(salida, `${nombre}-poster.jpg`), type: 'jpeg', quality: 88 });
   console.log('Listo:', mp4);
   await page.close();

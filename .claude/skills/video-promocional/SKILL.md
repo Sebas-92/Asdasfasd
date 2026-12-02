@@ -5,11 +5,11 @@ description: Crea o edita videos promocionales animados de SebaMad (evaluación 
 
 # Video promocional SebaMad
 
-Videos tipográficos animados, hechos en HTML y grabados a MP4 cuadro a cuadro. Sin fotos generadas por IA, sin íconos de stock, sin degradados ni sombras.
+Videos animados en ilustración 2D plana (personas, celular, computador, interfaz en vivo), hechos en HTML + SVG y grabados a MP4 cuadro a cuadro. Sin fotos generadas por IA, sin íconos de stock, sin degradados ni sombras.
 
 ## Archivos
 
-- `video-evaluacion/composicion.html`: escenas, textos y animación. Cada `<section class="escena">` tiene `data-ini`/`data-fin` (segundos); cada elemento animado tiene `data-a` (`up`, `fade`, `wipe`, `grow`) y `data-t` (segundo en que entra). `DURACION` define el largo total.
+- `video-evaluacion/composicion.html`: escenas, textos y animación. Cada `<section class="escena">` tiene `data-ini`/`data-fin` (segundos); los textos animados llevan `data-a` y `data-t` (segundo en que entran). Las ilustraciones son SVG y se animan en la función `render(t)` con los ayudantes `ruta` (trayectorias por fotogramas clave, p. ej. el dedo o el cursor), `pop`, `ripple` (toque) y `seleccionar` (opción marcada). `CORTES` define los barridos de transición y `DURACION` el largo total. Personajes sin rasgos faciales, colores planos de la paleta y piel #E7BFA0.
 - `video-evaluacion/render.mjs`: graba el MP4 con Playwright + ffmpeg.
 - `video-evaluacion/GUION.md`: guion, código para insertar en la web y lista de verificación.
 
