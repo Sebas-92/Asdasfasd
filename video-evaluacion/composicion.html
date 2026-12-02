@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Evaluación SebaMad</title>
+<style>
+  :root {
+    --fondo: #F8FBFB;
+    --marino: #0A2832;
+    --petroleo: #0E7080;
+    --calipso: #2CB6C4;
+    --calipso-m: #B6E8EC;
+    --calipso-c: #DDF5F7;
+    --linea: #B7DDE1;
+    --W: 1920px; --H: 1080px; --u: 10.8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #000; overflow: hidden; }
+  body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; width: var(--W); height: var(--H); background: var(--fondo); overflow: hidden; color: var(--marino); }
+  .v #stage { --W: 1080px; --H: 1920px; }
+  .escena { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 calc(var(--u)*12); opacity: 0; }
+  .v .escena { padding: 0 calc(var(--u)*8); }
+  .oscura { background: var(--marino); color: #fff; }
+  .fondo-palabra { position: absolute; font-weight: 800; letter-spacing: -0.05em; line-height: .8; color: var(--calipso-c); white-space: nowrap; pointer-events: none; }
+  .oscura .fondo-palabra { color: #0F3440; }
+  .kicker { font-size: calc(var(--u)*2.2); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--petroleo); margin-bottom: calc(var(--u)*3); position: relative; }
+  .oscura .kicker { color: var(--calipso); }
+  .titular { font-size: calc(var(--u)*9.6); font-weight: 700; letter-spacing: -0.035em; line-height: 1.02; position: relative; }
+  .v .titular { font-size: calc(var(--u)*8.8); }
+  .titular em { font-style: normal; color: var(--calipso); }
+  .apoyo { font-size: calc(var(--u)*3.4); font-weight: 400; line-height: 1.3; margin-top: calc(var(--u)*4); color: var(--petroleo); max-width: calc(var(--u)*120); position: relative; }
+  .v .apoyo { font-size: calc(var(--u)*3.9); }
+  .oscura .apoyo { color: var(--calipso-m); }
+  .linea { height: 2px; background: var(--linea); transform-origin: left center; position: relative; }
+  .rect { position: absolute; background: var(--calipso); }
+  .tarjetas { display: flex; gap: calc(var(--u)*3); margin-top: calc(var(--u)*6); position: relative; }
+  .v .tarjetas { flex-direction: column; }
+  .tarjeta { flex: 1; border: 2px solid var(--linea); background: #fff; padding: calc(var(--u)*4) calc(var(--u)*4.5); }
+  .tarjeta b { display: block; font-size: calc(var(--u)*5.6); font-weight: 700; letter-spacing: -0.03em; }
+  .tarjeta span { display: block; font-size: calc(var(--u)*2.8); color: var(--petroleo); margin-top: calc(var(--u)*1.2); line-height: 1.3; }
+  .tarjeta .barra { height: calc(var(--u)*0.9); width: calc(var(--u)*8); background: var(--calipso); margin-bottom: calc(var(--u)*3); }
+  .paso { display: flex; align-items: baseline; gap: calc(var(--u)*4); padding: calc(var(--u)*3) 0; border-top: 2px solid var(--linea); position: relative; }
+  .paso:last-child { border-bottom: 2px solid var(--linea); }
+  .paso .n { font-size: calc(var(--u)*6); font-weight: 800; color: var(--calipso); min-width: calc(var(--u)*7); letter-spacing: -0.04em; }
+  .paso .t { font-size: calc(var(--u)*4.4); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+  .v .paso .t { font-size: calc(var(--u)*4.6); }
+  .cta { display: inline-block; margin-top: calc(var(--u)*6); background: var(--calipso); color: var(--marino); font-weight: 700; font-size: calc(var(--u)*4.2); padding: calc(var(--u)*2.6) calc(var(--u)*5); letter-spacing: -0.01em; position: relative; align-self: flex-start; }
+  .url { font-size: calc(var(--u)*7); font-weight: 800; letter-spacing: -0.04em; color: #fff; margin-top: calc(var(--u)*3); position: relative; }
+  .firma { position: absolute; left: calc(var(--u)*12); bottom: calc(var(--u)*7); font-size: calc(var(--u)*2.4); color: var(--calipso-m); letter-spacing: .06em; }
+  .v .firma { left: calc(var(--u)*8); bottom: calc(var(--u)*12); }
+  #progreso { position: absolute; left: 0; bottom: 0; height: calc(var(--u)*0.6); background: var(--calipso); width: 0; z-index: 10; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1 · Gancho -->
+  <section class="escena" data-ini="0" data-fin="4.6">
+    <div class="fondo-palabra" data-a="fade" data-t="0" style="font-size:calc(var(--u)*40); right:-4%; bottom:-6%;">dolor</div>
+    <div class="kicker" data-a="up" data-t="0.2">Evaluación gratuita</div>
+    <h1 class="titular"><span data-a="up" data-t="0.5" style="display:block">¿Te duele</span><span data-a="up" data-t="0.9" style="display:block">y no sabes</span><span data-a="up" data-t="1.3" style="display:block">por dónde <em>empezar?</em></span></h1>
+  </section>
+
+  <!-- 2 · Analogía -->
+  <section class="escena oscura" data-ini="4.6" data-fin="10.4">
+    <div class="fondo-palabra" data-a="fade" data-t="4.6" style="font-size:calc(var(--u)*38); left:-3%; top:-4%;">alarma</div>
+    <div class="kicker" data-a="up" data-t="4.9">Piénsalo así</div>
+    <h2 class="titular" data-a="up" data-t="5.2">El dolor es una <em>alarma.</em></h2>
+    <p class="apoyo" data-a="up" data-t="6.6">Antes de apagarla, conviene entender qué la está activando.</p>
+  </section>
+
+  <!-- 3 · Qué es -->
+  <section class="escena" data-ini="10.4" data-fin="16.6">
+    <div class="rect" data-a="grow" data-t="10.5" style="left:0; top:0; width:calc(var(--u)*1.4); height:100%;"></div>
+    <div class="kicker" data-a="up" data-t="10.7">Por eso existe</div>
+    <h2 class="titular" data-a="wipe" data-t="11.0">Tu evaluación gratuita</h2>
+    <div class="tarjetas">
+      <div class="tarjeta" data-a="up" data-t="12.2"><div class="barra"></div><b>Movilidad</b><span>Cómo te estás moviendo hoy.</span></div>
+      <div class="tarjeta" data-a="up" data-t="12.7"><div class="barra"></div><b>Dolor</b><span>Qué te molesta y desde cuándo.</span></div>
+    </div>
+  </section>
+
+  <!-- 4 · Pasos -->
+  <section class="escena" data-ini="16.6" data-fin="23.4">
+    <div class="fondo-palabra" data-a="fade" data-t="16.6" style="font-size:calc(var(--u)*44); right:-6%; top:-10%;">1·2·3</div>
+    <div class="kicker" data-a="up" data-t="16.9">Así funciona</div>
+    <div>
+      <div class="paso" data-a="up" data-t="17.3"><span class="n">1</span><span class="t">Eliges movilidad o dolor.</span></div>
+      <div class="paso" data-a="up" data-t="18.5"><span class="n">2</span><span class="t">Respondes a tu ritmo.</span></div>
+      <div class="paso" data-a="up" data-t="19.7"><span class="n">3</span><span class="t">Conoces tu punto de partida real.</span></div>
+    </div>
+  </section>
+
+  <!-- 5 · Prudencia -->
+  <section class="escena" data-ini="23.4" data-fin="28.2">
+    <div class="linea" data-a="grow" data-t="23.6" style="width:calc(var(--u)*24); margin-bottom:calc(var(--u)*5);"></div>
+    <h2 class="titular" data-a="up" data-t="23.8">No reemplaza<br>una consulta.</h2>
+    <p class="apoyo" data-a="up" data-t="25.0">Te ayuda a dar el primer paso con información, no con suposiciones.</p>
+  </section>
+
+  <!-- 6 · Llamado -->
+  <section class="escena oscura" data-ini="28.2" data-fin="34">
+    <div class="fondo-palabra" data-a="fade" data-t="28.2" style="font-size:calc(var(--u)*36); right:-4%; bottom:-6%;">empieza</div>
+    <div class="kicker" data-a="up" data-t="28.4">Tu siguiente paso</div>
+    <h2 class="titular" data-a="up" data-t="28.7">Haz tu evaluación<br><em>gratuita.</em></h2>
+    <div class="url" data-a="up" data-t="29.8">sebamad.cl</div>
+    <div class="firma" data-a="fade" data-t="30.6">Sebastián · SebaMad</div>
+  </section>
+
+  <div id="progreso"></div>
+</div>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  if (params.get('formato') === 'vertical') document.documentElement.classList.add('v');
+  const DURACION = 34;
+  const FUNDIDO = 0.45;
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+  const escenas = [...document.querySelectorAll('.escena')];
+  const elementos = [...document.querySelectorAll('[data-a]')];
+
+  function render(t) {
+    for (const e of escenas) {
+      const ini = +e.dataset.ini, fin = +e.dataset.fin;
+      const esUltima = e === escenas[escenas.length - 1];
+      let o = 0;
+      if (t >= ini && t < fin) o = esUltima ? 1 : clamp((fin - t) / FUNDIDO);
+      if (ini === 0) o = Math.min(o, 1);
+      e.style.opacity = o;
+    }
+    for (const el of elementos) {
+      const p = ease((t - +el.dataset.t) / 0.8);
+      switch (el.dataset.a) {
+        case 'up':   el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * 40}px)`; break;
+        case 'fade': el.style.opacity = p; el.style.transform = `translateX(${(1 - p) * -30}px)`; break;
+        case 'wipe': el.style.clipPath = `inset(0 ${(1 - p) * 100}% 0 0)`; break;
+        case 'grow': el.style.transform = el.classList.contains('linea') ? `scaleX(${p})` : `scaleY(${p})`; el.style.transformOrigin = el.classList.contains('linea') ? 'left center' : 'top center'; break;
+      }
+    }
+    document.getElementById('progreso').style.width = `${clamp(t / DURACION) * 100}%`;
+  }
+  window.render = render;
+  window.DURACION = DURACION;
+
+  // Vista previa: ?t=12 congela un instante; sin parámetro se reproduce en bucle.
+  if (params.has('t')) render(+params.get('t'));
+  else if (!params.has('render')) {
+    const t0 = performance.now();
+    (function loop() { render(((performance.now() - t0) / 1000) % DURACION); requestAnimationFrame(loop); })();
+  }
+</script>
+</body>
+</html>
