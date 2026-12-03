@@ -50,7 +50,7 @@ c['s4'] = sig('trae un test')
 c['s4b'] = [c['s4'], sig('mapas'), sig('un plan')]
 c['s5'] = sig('es gratis')
 c['s6'] = sig('y cada semana')
-c['s7'] = sig('nos leemos')
+sig('nos leemos'); c['s7'] = round(bloques[-1]['b'] - 0.15, 2)
 c['fin'] = round(dur + 2.0, 2)
 c['subs'] = [{'a': b['a'], 'b': b['b'], 'txt': b['txt'].replace('sebamad punto ce ele', 'sebamad.cl')} for b in bloques]
 

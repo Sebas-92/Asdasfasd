@@ -17,7 +17,7 @@ fs.mkdirSync(salida, { recursive: true });
 // El avatar llega en 1080×1920. En horizontal se recorta a 1080×1350 y se ubica a la derecha.
 const base = {
   horizontal: { w: 1920, h: 1080, filtro: 'crop=1080:1350:0:230,scale=864:1080[av];color=c=0xF8FBFB:s=1920x1080:r=30[bg];[bg][av]overlay=1056:0:shortest=1[b]' },
-  vertical: { w: 1080, h: 1920, filtro: 'scale=1080:1920[b]' },
+  vertical: { w: 1080, h: 1920, filtro: 'scale=1080:1920[av];color=c=0x0A2832:s=1080x1920:r=30[bg];[bg][av]overlay=0:0:shortest=1[b]' },
 };
 const lista = arg === 'todos' ? Object.keys(base) : [arg];
 const browser = await chromium.launch();
@@ -31,7 +31,7 @@ for (const f of lista) {
   const total = Math.round(fin * FPS);
   const mp4 = path.join(salida, `guia-${f === 'horizontal' ? '16x9' : '9x16'}.mp4`);
   const ff = spawn('ffmpeg', ['-y', '-i', avatar, '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
-    '-filter_complex', `[0:v]fps=${FPS},tpad=stop_mode=clone:stop_duration=3,${filtro};[b][1:v]overlay=0:0:eof_action=pass,format=yuv420p[o]`,
+    '-filter_complex', `[0:v]fps=${FPS},tpad=stop_mode=clone:stop_duration=8,${filtro};[b][1:v]overlay=0:0:eof_action=pass,format=yuv420p[o]`,
     '-map', '[o]', '-map', '0:a', '-af', 'apad', '-t', String(fin),
     '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', mp4],
     { stdio: ['pipe', 'ignore', 'inherit'] });
