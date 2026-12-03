@@ -30,3 +30,12 @@ Fondo #F8FBFB · marino #0A2832 · petróleo #0E7080 · calipso #2CB6C4 · calip
 ## Requisitos
 
 Node 18+, Playwright con Chromium y ffmpeg en el PATH. En los scripts ESM, Playwright se carga con `createRequire` para que funcione también cuando está instalado de forma global.
+
+## Video realista con Sebastián a cámara (`video-guia/`)
+
+Para piezas que deben verse reales (captación de suscriptores, anuncios): Sebastián habla con su gemelo digital de HeyGen y encima va una capa gráfica transparente con material real (fotos de la biblioteca de sebamad.cl, páginas de sus PDF, formularios y textos tal como están en la web).
+
+1. Saca el contenido de la web con las herramientas de WordPress (sitio `sebamad.cl`): páginas, medios y PDF. No inventes textos de formularios ni asuntos de correo: usa los reales.
+2. HeyGen: gemelo vertical «Seba» `9d01ff53260840eb848d81ec2dd95f70`, voz `a293acb3bc87437cb51166e76234b5a7` con `engine_settings: {engine_type: heygen_voice, model: heygen-voice-1}`, 9:16, SRT activado. Escribe las URL como se pronuncian («sebamad punto ce ele»). Revisa los créditos con `get_account_info` antes: un video de unos 40 s no alcanza con 10 créditos en Avatar 6.
+3. Descarga el MP4 y el SRT en `video-guia/assets/`, ejecuta `sincronizar.py` (ajusta las frases clave si cambias el guion) y luego `render.mjs`.
+4. Hosts de red necesarios: sebamad.cl, files2.heygen.ai, resource2.heygen.ai, resource.heygen.ai (entorno «asdasfasd»).

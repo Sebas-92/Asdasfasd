@@ -1,0 +1,2 @@
+window.CUES = {"s1b":[0,1.3,2.2,3.3],"s2":4.4,"s2b":7.0,"s3":9.6,"s4":11.6,"s4b":[11.6,14.4,16.6],"s5":19.6,"s6":25.6,"s7":32.0,"fin":36.0,
+"subs":[{"a":0,"b":4.3,"txt":"¿Sabías que tu dolor, tu sueño, lo que comes y tu estrés están conectados?"},{"a":4.4,"b":9.5,"txt":"Muchas veces tratamos cada síntoma por separado, pero la salud funciona como un sistema."},{"a":19.6,"b":25.5,"txt":"Es gratis. Déjame tu correo en sebamad.cl, en la sección Guías, y te la envío."}]};

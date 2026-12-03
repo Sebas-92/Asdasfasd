@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guía Integral SebaMad</title>
+<style>
+  :root { --fondo:#F8FBFB; --marino:#0A2832; --petroleo:#0E7080; --calipso:#2CB6C4; --calipso-m:#B6E8EC; --calipso-c:#DDF5F7; --linea:#B7DDE1; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:transparent; overflow:hidden; }
+  body { font-family:"Inter","Helvetica Neue",Arial,sans-serif; -webkit-font-smoothing:antialiased; color:var(--marino); }
+  body.preview { background:#333; }
+  #stage { position:relative; width:1920px; height:1080px; overflow:hidden; }
+  .v #stage { width:1080px; height:1920px; }
+  .capa { position:absolute; inset:0; }
+  /* Fotos a pantalla completa */
+  #broll { overflow:hidden; background:var(--marino); }
+  #broll img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; }
+  #broll .etq { position:absolute; left:80px; bottom:150px; font-size:120px; font-weight:800; letter-spacing:-.04em; color:#fff; background:var(--marino); padding:6px 34px 14px; opacity:0; }
+  .v #broll .etq { left:60px; bottom:auto; top:260px; font-size:110px; }
+  #broll .etq b { color:var(--calipso); }
+  /* Panel de contenido */
+  #panel { position:absolute; left:0; top:0; width:1056px; height:1080px; background:var(--fondo); overflow:hidden; }
+  .v #panel { top:1040px; width:1080px; height:880px; border-top:6px solid var(--calipso); }
+  #caja { position:absolute; width:960px; height:880px; left:48px; top:100px; }
+  .v #caja { left:60px; top:0; }
+  .esc { position:absolute; inset:0; opacity:0; }
+  .kicker { display:inline-block; font-size:22px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--petroleo); background:var(--calipso-c); padding:10px 18px; }
+  .tit { font-size:64px; font-weight:800; letter-spacing:-.035em; line-height:1.03; margin-top:22px; }
+  .tit em { font-style:normal; color:var(--calipso); }
+  /* Guía */
+  .pagina { position:absolute; border:1px solid var(--linea); background:#fff; }
+  .chip { position:absolute; font-size:30px; font-weight:750; color:#fff; background:var(--marino); padding:12px 24px; white-space:nowrap; }
+  .chip b { color:var(--calipso); margin-right:12px; }
+  /* Navegador y formulario */
+  .navegador { position:absolute; left:0; top:120px; width:960px; height:700px; background:#fff; border:2px solid var(--linea); border-radius:18px; overflow:hidden; }
+  .barra { height:64px; background:var(--calipso-c); display:flex; align-items:center; gap:10px; padding:0 22px; }
+  .barra i { width:14px; height:14px; border-radius:50%; background:var(--linea); }
+  .barra .url { margin-left:18px; flex:1; height:38px; border-radius:19px; background:#fff; font-size:19px; font-weight:600; display:flex; align-items:center; padding:0 22px; color:var(--marino); }
+  .form { padding:44px 56px; }
+  .form h3 { font-size:44px; font-weight:800; letter-spacing:-.03em; line-height:1.08; }
+  .form p { font-size:23px; color:var(--petroleo); margin-top:14px; line-height:1.35; }
+  .campo { margin-top:30px; height:74px; border:2px solid var(--linea); border-radius:12px; display:flex; align-items:center; padding:0 24px; font-size:27px; }
+  .campo .ph { color:#8BA9AE; }
+  .caret { display:inline-block; width:3px; height:32px; background:var(--marino); margin-left:2px; vertical-align:middle; }
+  .check { display:flex; gap:14px; align-items:flex-start; margin-top:22px; font-size:18px; color:var(--petroleo); line-height:1.35; }
+  .check .box { flex:none; width:28px; height:28px; border:2px solid var(--linea); border-radius:6px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:20px; font-weight:800; }
+  .boton { margin-top:26px; height:76px; border-radius:38px; background:var(--calipso); color:var(--marino); font-size:28px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .gracias { position:absolute; inset:64px 0 0 0; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; opacity:0; }
+  .gracias .ok { width:120px; height:120px; border-radius:50%; background:var(--calipso); display:flex; align-items:center; justify-content:center; font-size:70px; color:#fff; font-weight:800; }
+  .gracias h4 { font-size:54px; font-weight:800; margin-top:26px; letter-spacing:-.03em; }
+  .gracias p { font-size:24px; color:var(--petroleo); margin-top:10px; }
+  .cursor { position:absolute; width:40px; }
+  /* Bandeja */
+  .correo { position:absolute; left:0; width:960px; height:132px; background:#fff; border:2px solid var(--linea); border-radius:16px; display:flex; align-items:center; gap:24px; padding:0 28px; }
+  .correo .av { flex:none; width:72px; height:72px; border-radius:50%; background:#fff; border:2px solid var(--linea); display:flex; align-items:center; justify-content:center; }
+  .correo .av img { width:56px; }
+  .correo .tx { flex:1; min-width:0; }
+  .correo .de { font-size:20px; font-weight:700; color:var(--petroleo); }
+  .correo .asunto { font-size:27px; font-weight:750; letter-spacing:-.01em; margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .correo .adj { display:inline-block; margin-top:8px; font-size:17px; font-weight:700; color:var(--marino); background:var(--calipso-c); padding:5px 12px; border-radius:6px; }
+  .correo .tag { flex:none; font-size:18px; font-weight:800; color:var(--marino); background:var(--calipso); padding:8px 14px; border-radius:20px; }
+  .correo.nuevo { border-color:var(--calipso); }
+  /* Cierre */
+  #final { background:var(--marino); color:#fff; opacity:0; }
+  #final .contenido { position:absolute; left:120px; top:200px; width:980px; }
+  .v #final .contenido { left:80px; top:1040px; width:920px; }
+  #final img.logo { width:130px; height:130px; padding:14px; background:#fff; border-radius:50%; }
+  #final h2 { font-size:92px; font-weight:800; letter-spacing:-.04em; line-height:1; margin-top:34px; }
+  #final h2 em { font-style:normal; color:var(--calipso); }
+  #final p { font-size:36px; color:var(--calipso-m); margin-top:26px; line-height:1.3; }
+  #final .cta { display:inline-block; margin-top:44px; background:var(--calipso); color:var(--marino); font-size:40px; font-weight:800; padding:24px 48px; border-radius:50px; }
+  #final .url { font-size:44px; font-weight:800; margin-top:30px; letter-spacing:-.03em; }
+  #final img.portada { position:absolute; right:160px; top:150px; height:780px; border:2px solid #0E7080; }
+  .v #final img.portada { right:auto; left:300px; top:140px; height:820px; }
+  /* Subtítulos */
+  #subs { position:absolute; left:1056px; width:864px; bottom:56px; display:flex; justify-content:center; padding:0 40px; }
+  .v #subs { left:0; width:1080px; bottom:auto; top:860px; padding:0 70px; }
+  #subs span { font-size:40px; font-weight:750; line-height:1.25; color:#fff; background:rgba(10,40,50,.86); padding:8px 20px; text-align:center; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+  .v #subs span { font-size:46px; }
+  #subs.ancho { left:0; width:1920px; }
+  .v #subs.ancho { top:1560px; width:1080px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <div class="capa" id="broll">
+    <img id="f0" src="assets/img/rodilla.jpg"><img id="f1" src="assets/img/calma.jpg">
+    <img id="f2" src="assets/img/guia-p1-01.jpg" style="object-position:50% 52%"><img id="f3" src="assets/img/espalda.jpg">
+    <div class="etq" id="e0">Tu <b>dolor</b></div><div class="etq" id="e1">Tu <b>sueño</b></div>
+    <div class="etq" id="e2">Lo que <b>comes</b></div><div class="etq" id="e3">Tu <b>estrés</b></div>
+  </div>
+
+  <div id="panel"><div id="caja">
+
+    <!-- Sistema -->
+    <div class="esc" id="sSistema">
+      <div class="kicker">La salud es un sistema</div>
+      <svg width="960" height="700" viewBox="0 0 960 700" style="position:absolute;top:90px;left:0">
+        <g id="lineas" stroke="#2CB6C4" stroke-width="5" stroke-linecap="round"></g>
+        <g id="nodoCentro"><circle cx="480" cy="360" r="110" fill="#0A2832"/><text x="480" y="352" text-anchor="middle" font-size="30" font-weight="800" fill="#fff">Tu</text><text x="480" y="390" text-anchor="middle" font-size="30" font-weight="800" fill="#2CB6C4">salud</text></g>
+        <g id="nodos"></g>
+      </svg>
+    </div>
+
+    <!-- Portada -->
+    <div class="esc" id="sPortada">
+      <div class="kicker">Gratis · PDF de 16 páginas</div>
+      <img class="pagina" id="portada" src="assets/img/guia-p1-01.jpg" style="height:720px;left:205px;top:110px">
+    </div>
+
+    <!-- Páginas -->
+    <div class="esc" id="sPaginas">
+      <img class="pagina" id="pg0" src="assets/img/guia-p3-03.jpg" style="height:760px;top:80px">
+      <img class="pagina" id="pg1" src="assets/img/guia-p2-02.jpg" style="height:760px;top:80px">
+      <img class="pagina" id="pg2" src="assets/img/guia-p15-15.jpg" style="height:760px;top:80px">
+      <div class="chip" id="ch0" style="top:20px"><b>1</b>Test inicial</div>
+      <div class="chip" id="ch1" style="top:20px"><b>2</b>Mapas de tus patrones</div>
+      <div class="chip" id="ch2" style="top:20px"><b>3</b>Plan de 14 días</div>
+    </div>
+
+    <!-- Formulario -->
+    <div class="esc" id="sForm">
+      <div class="kicker">sebamad.cl · Guías</div>
+      <div class="navegador">
+        <div class="barra"><i></i><i></i><i></i><div class="url">sebamad.cl/guias-de-salud-y-movimiento</div></div>
+        <div class="form">
+          <h3>Una guía de salud cada semana, gratis</h3>
+          <p>Conocimientos y herramientas prácticas sobre salud, movimiento y bienestar, directo a tu correo.</p>
+          <div class="campo"><span id="email"></span><span class="caret" id="caret"></span><span class="ph" id="ph">Tu correo electrónico</span></div>
+          <div class="check"><div class="box" id="box">✓</div><div>Acepto recibir la guía semanal y correos con información de salud y ofertas de los servicios de SebaMad. Puedo darme de baja cuando quiera.</div></div>
+          <div class="boton" id="boton">Quiero mi guía</div>
+        </div>
+        <div class="gracias" id="gracias"><div class="ok">✓</div><h4>¡Gracias!</h4><p>Revisa tu correo</p></div>
+      </div>
+      <svg class="cursor" id="cursor" viewBox="0 0 32 50"><path d="M2 2 L2 40 L11 32 L18 48 L25 45 L18 29 L30 29Z" fill="#0A2832" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>
+    </div>
+
+    <!-- Bandeja -->
+    <div class="esc" id="sBandeja">
+      <div class="kicker">Tu correo · cada semana</div>
+      <div class="correo nuevo" id="m0" style="top:96px"><div class="av"><img src="assets/img/logo.png"></div><div class="tx"><div class="de">SebaMad</div><div class="asunto">Tu Guía Integral de Salud</div><span class="adj">PDF · Guía Integral de Salud</span></div><div class="tag">Nuevo</div></div>
+      <div class="correo" id="m1" style="top:250px"><div class="av"><img src="assets/img/logo.png"></div><div class="tx"><div class="de">SebaMad · guía semanal</div><div class="asunto">Lesión reciente: qué hacer en las primeras 72 horas</div></div></div>
+      <div class="correo" id="m2" style="top:404px"><div class="av"><img src="assets/img/logo.png"></div><div class="tx"><div class="de">SebaMad · guía semanal</div><div class="asunto">¿Cuánto tarda en sanar una lesión?</div></div></div>
+      <div class="correo" id="m3" style="top:558px"><div class="av"><img src="assets/img/logo.png"></div><div class="tx"><div class="de">SebaMad · guía semanal</div><div class="asunto">Calentamiento antes de entrenar: fases RAMP</div></div></div>
+      <div class="correo" id="m4" style="top:712px"><div class="av"><img src="assets/img/logo.png"></div><div class="tx"><div class="de">SebaMad · guía semanal</div><div class="asunto">Dolor lumbar al estar sentado: causas y alivio</div></div></div>
+    </div>
+
+  </div></div>
+
+  <div class="capa" id="final">
+    <img class="portada" src="assets/img/guia-p1-01.jpg">
+    <div class="contenido">
+      <img class="logo" src="assets/img/logo.png">
+      <h2>Tu Guía Integral de Salud, <em>gratis.</em></h2>
+      <p>Y cada semana, una guía nueva en tu correo.</p>
+      <div class="cta">Quiero mi guía</div>
+      <div class="url">sebamad.cl · Guías</div>
+    </div>
+  </div>
+
+  <div id="subs"><span id="subtxt"></span></div>
+</div>
+
+<script src="cues.js"></script>
+<script>
+const params = new URLSearchParams(location.search);
+const V = params.get('formato') === 'vertical';
+if (V) document.documentElement.classList.add('v');
+if (params.has('preview')) document.body.classList.add('preview');
+const C = window.CUES;
+const $ = (id) => document.getElementById(id);
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const out = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const inOut = (x) => { x = clamp(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
+const tw = (t, a, d = .5, f = out) => f((t - a) / d);
+const lerp = (a, b, p) => a + (b - a) * p;
+
+// Nodos del sistema
+const NODOS = [['Dolor', 150, 130], ['Sueño', 810, 130], ['Alimentación', 150, 590], ['Estrés', 810, 590]];
+$('nodos').innerHTML = NODOS.map(([n, x, y], i) => `<g id="n${i}"><rect x="${x-130}" y="${y-42}" width="260" height="84" rx="42" fill="#fff" stroke="#B7DDE1" stroke-width="3"/><text x="${x}" y="${y+11}" text-anchor="middle" font-size="30" font-weight="750" fill="#0A2832">${n}</text></g>`).join('');
+const pares = [[0,1],[0,2],[1,3],[2,3],[0,3],[1,2]];
+$('lineas').innerHTML = NODOS.map(([, x, y], i) => `<line id="lc${i}" x1="${x}" y1="${y}" x2="480" y2="360"/>`).join('') +
+  pares.map(([a, b], k) => `<line id="lp${k}" x1="${NODOS[a][1]}" y1="${NODOS[a][2]}" x2="${NODOS[b][1]}" y2="${NODOS[b][2]}" stroke="#B6E8EC" stroke-width="3"/>`).join('');
+document.querySelectorAll('#lineas line').forEach(l => { const L = Math.hypot(l.x2.baseVal.value - l.x1.baseVal.value, l.y2.baseVal.value - l.y1.baseVal.value); l.dataset.len = L; l.style.strokeDasharray = L; });
+
+function escena(id, a, b, t) { // visible en [a,b) con fundido corto
+  const o = t < a || t >= b ? 0 : Math.min(tw(t, a, .35), clamp((b - t) / .3));
+  $(id).style.opacity = o; return o > 0;
+}
+
+function render(t) {
+  // 1 · Fotos con palabras
+  const enBroll = t < C.s2;
+  $('broll').style.display = enBroll ? 'block' : 'none';
+  if (enBroll) for (let i = 0; i < 4; i++) {
+    const a = C.s1b[i], b = i < 3 ? C.s1b[i+1] : C.s2, on = t >= a && t < b;
+    const p = clamp((t - a) / (b - a + .3));
+    $('f' + i).style.opacity = on ? 1 : 0;
+    $('f' + i).style.transform = `scale(${1.12 - .08 * p}) translate(${(i % 2 ? -1 : 1) * 20 * p}px, 0)`;
+    const e = $('e' + i), q = tw(t, a, .35);
+    e.style.opacity = on ? q : 0; e.style.transform = `translateY(${(1 - q) * 30}px)`;
+  }
+
+  // 2 · Panel
+  const pIn = tw(t, C.s2 - .05, .6, inOut), pOut = tw(t, C.s7, .5, inOut);
+  const panelOn = t >= C.s2 - .05 && t < C.s7 + .5;
+  $('panel').style.display = panelOn ? 'block' : 'none';
+  $('panel').style.transform = V ? `translateY(${(1 - pIn + pOut) * 100}%)` : `translateX(${(-1 + pIn - pOut) * 100}%)`;
+
+  if (escena('sSistema', C.s2, C.s3, t)) {
+    for (let i = 0; i < 4; i++) { const p = tw(t, C.s2 + .3 + i * .25, .45);
+      $('n' + i).setAttribute('opacity', p);
+      $('n' + i).setAttribute('transform', `translate(${(NODOS[i][1] < 480 ? -1 : 1) * 40 * (1 - p)} 0)`); }
+    const k = tw(t, C.s2b, 1.0, inOut);
+    document.querySelectorAll('#lineas line').forEach(l => l.style.strokeDashoffset = l.dataset.len * (1 - k));
+    const c = tw(t, C.s2b + .3, .6); $('nodoCentro').setAttribute('transform', `translate(480 360) scale(${c}) translate(-480 -360)`);
+  }
+
+  if (escena('sPortada', C.s3, C.s4, t)) {
+    const p = tw(t, C.s3, .7); $('portada').style.transform = `translateY(${(1 - p) * 60}px) scale(${.94 + .06 * p})`;
+  }
+
+  if (escena('sPaginas', C.s4, C.s5, t)) {
+    for (let i = 0; i < 3; i++) {
+      const a = C.s4b[i], p = tw(t, a, .55, inOut), activo = t >= a && (i === 2 || t < C.s4b[i + 1]);
+      const pasado = i < 2 && t >= C.s4b[i + 1] ? tw(t, C.s4b[i + 1], .55, inOut) : 0;
+      const pg = $('pg' + i), w = 760 * 1075 / 1521;
+      pg.style.opacity = t >= a ? 1 : 0;
+      pg.style.left = `${lerp(960, (960 - w) / 2, p) - pasado * (150 - i * 10)}px`;
+      pg.style.transform = `scale(${1 - pasado * .12})`; pg.style.filter = `brightness(${1 - pasado * .25})`;
+      pg.style.zIndex = i;
+      const ch = $('ch' + i); ch.style.zIndex = 10; ch.style.opacity = activo ? tw(t, a + .15, .35) : 0;
+      ch.style.left = `${(960 - ch.offsetWidth) / 2}px`;
+    }
+  }
+
+  if (escena('sForm', C.s5, C.s6, t)) {
+    const correo = 'tunombre@correo.cl';
+    const n = Math.floor(clamp((t - (C.s5 + .6)) / 1.6) * correo.length);
+    $('email').textContent = correo.slice(0, n); $('ph').style.display = n ? 'none' : 'inline';
+    $('caret').style.opacity = Math.sin(t * 9) > 0 ? 1 : 0;
+    const tCheck = C.s5 + 2.6, tClick = C.s5 + 3.6;
+    const box = $('box'); const ok = t >= tCheck;
+    box.style.background = ok ? '#2CB6C4' : '#fff'; box.style.borderColor = ok ? '#2CB6C4' : '#B7DDE1';
+    const [cx, cy] = ruta(t, [[C.s5, 1000, 900], [C.s5 + 2.2, 70, 552], [tCheck + .3, 70, 552], [tClick - .2, 480, 708], [C.s6, 480, 708]]);
+    $('cursor').style.left = cx + 'px'; $('cursor').style.top = cy + 'px';
+    $('boton').style.transform = t >= tClick && t < tClick + .15 ? 'scale(.96)' : 'scale(1)';
+    $('boton').style.background = t >= tClick ? '#0E7080' : '#2CB6C4'; $('boton').style.color = t >= tClick ? '#fff' : '#0A2832';
+    $('gracias').style.opacity = tw(t, tClick + .4, .4);
+    $('cursor').style.opacity = t < tClick + .5 ? 1 : 0;
+  }
+
+  if (escena('sBandeja', C.s6, C.s7 + .5, t)) {
+    for (let i = 0; i < 5; i++) { const p = tw(t, C.s6 + .2 + i * .5, .5);
+      $('m' + i).style.opacity = p; $('m' + i).style.transform = `translateY(${(1 - p) * -40}px)`; }
+  }
+
+  // 3 · Cierre
+  const f = tw(t, C.s7, .6, inOut);
+  $('final').style.opacity = f; $('final').style.display = f > 0 ? 'block' : 'none';
+  $('final').querySelector('.contenido').style.transform = `translateY(${(1 - tw(t, C.s7 + .2, .7)) * 40}px)`;
+  $('final').querySelector('.cta').style.transform = `scale(${1 + Math.max(0, Math.sin((t - C.s7) * 3.5)) * .03})`;
+
+  // 4 · Subtítulos
+  const seg = C.subs.find(s => t >= s.a && t < s.b);
+  $('subtxt').textContent = seg ? seg.txt : '';
+  $('subs').style.display = seg && t < C.s7 ? 'flex' : 'none';
+  $('subs').classList.toggle('ancho', enBroll);
+}
+function ruta(t, k) {
+  if (t <= k[0][0]) return k[0].slice(1);
+  for (let i = 0; i < k.length - 1; i++) if (t < k[i+1][0]) {
+    const p = inOut((t - k[i][0]) / (k[i+1][0] - k[i][0])); return k[i].slice(1).map((v, j) => lerp(v, k[i+1][j+1], p)); }
+  return k[k.length-1].slice(1);
+}
+window.render = render; window.DURACION = C.fin;
+if (params.has('t')) render(+params.get('t')); else render(0);
+</script>
+</body>
+</html>

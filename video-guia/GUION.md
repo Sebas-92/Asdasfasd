@@ -1,0 +1,36 @@
+# Video: Guía Integral de Salud + guía semanal gratis
+
+**Objetivo:** que la persona deje su correo en sebamad.cl → Guías («Quiero mi guía»).
+**Idea central:** tu dolor, sueño, alimentación y estrés están conectados; la guía te ayuda a entender tu salud como un sistema.
+**Formato:** Sebastián habla a cámara (gemelo digital de HeyGen, voz «Sebastián»), con cortes a fotos reales, páginas reales de la guía, el formulario de la web y la bandeja de correo. Subtítulos incluidos. 16:9 para la web y 9:16 para reels e historias.
+
+## Guion (voz)
+
+> ¿Sabías que tu dolor, tu sueño, lo que comes y tu estrés están conectados? Muchas veces tratamos cada síntoma por separado, pero la salud funciona como un sistema. Por eso preparé la Guía Integral de Salud. Trae un test inicial para ver qué área necesita más atención, mapas para entender tus patrones y un plan de catorce días para llevarlo a tu vida real. Es gratis. Déjame tu correo en sebamad.cl, en la sección Guías, y te la envío. Y cada semana te llegará una nueva guía con herramientas prácticas de salud, movimiento y bienestar. Nos leemos en tu correo.
+
+## Lo que se ve
+
+| Momento de la voz | Imagen |
+|---|---|
+| «tu dolor, tu sueño, lo que comes y tu estrés» | Cuatro fotos a pantalla completa con la palabra en grande (rodilla, descanso, portada de la guía, espalda) |
+| «tratamos cada síntoma por separado… un sistema» | Dolor, Sueño, Alimentación y Estrés se conectan con «Tu salud» |
+| «la Guía Integral de Salud» | Portada real de la guía · «Gratis · PDF de 16 páginas» |
+| «test inicial… mapas… plan de catorce días» | Páginas reales 3, 2 y 15 de la guía |
+| «Es gratis. Déjame tu correo…» | Formulario real de sebamad.cl/guias-de-salud-y-movimiento: se escribe un correo, se marca el consentimiento y se presiona «Quiero mi guía» → «¡Gracias!» |
+| «cada semana te llegará una nueva guía» | Bandeja de correo: la guía PDF y títulos reales de tus artículos |
+| «Nos leemos en tu correo» | Cierre: portada, «Tu Guía Integral de Salud, gratis», «Quiero mi guía», sebamad.cl · Guías |
+
+Todo el contenido sale de tu página y de tu PDF; no hay cifras ni testimonios inventados.
+
+## Cómo se genera
+
+1. HeyGen: `create_video_from_avatar` con la vista vertical del gemelo «Seba» (`9d01ff53260840eb848d81ec2dd95f70`), voz `a293acb3bc87437cb51166e76234b5a7` (motor `heygen_voice`), 9:16, SRT activado.
+2. Descarga el MP4 y el SRT en `assets/avatar.mp4` y `assets/avatar.srt`.
+3. `python3 video-guia/sincronizar.py video-guia/assets/avatar.srt <duración>` → crea `cues.js` (tiempos de escena y subtítulos).
+4. `node video-guia/render.mjs video-guia/assets/avatar.mp4 todos` → `salida/guia-16x9.mp4` y `salida/guia-9x16.mp4`.
+
+## Verificar antes de publicar
+
+- Que los correos semanales sigan este formato (título de un artículo/guía por semana) y que la Guía Integral se envíe al suscribirse.
+- Las fotos de banco de imágenes de tu biblioteca: confirma que su licencia permite usarlas en video publicitario.
+- El video está hecho con tu gemelo digital: conviene indicarlo si una plataforma lo exige (por ejemplo, la etiqueta de contenido generado con IA en Instagram o TikTok).
