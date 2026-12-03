@@ -108,6 +108,12 @@
   #anillo { position:absolute; border-radius:50%; }
   #anillo .borde { position:absolute; inset:0; border-radius:50%; border:7px solid var(--calipso); }
   #anillo .onda { position:absolute; inset:0; border-radius:50%; border:4px solid rgba(44,182,196,.8); }
+  /* Estilo «recorte»: la figura sin fondo va encima (ffmpeg); detrás, un halo calipso que respira al hablar */
+  #halo { position:absolute; border-radius:50%; background:radial-gradient(closest-side, rgba(44,182,196,.55), rgba(44,182,196,.18) 55%, rgba(44,182,196,0)); filter:blur(10px); display:none; }
+  .r #halo { display:block; }
+  .r #anillo { display:none; }
+  .r #subs { width:1300px; }
+  .r.v #subs { width:980px; }
   /* Rótulo del nombre */
   #nombre { position:absolute; display:flex; align-items:center; gap:18px; padding:16px 30px 16px 16px; border-radius:24px; white-space:nowrap; overflow:hidden; }
   #nombre .logo { flex:none; width:64px; height:64px; border-radius:50%; background:#fff; padding:7px; }
@@ -212,6 +218,7 @@
     </div>
   </div>
 
+  <div id="halo"></div>
   <div id="anillo"><div class="onda" id="onda1"></div><div class="onda" id="onda2"></div><div class="borde"></div></div>
   <div id="nombre" class="cristal oscuro"><img class="logo" src="assets/img/logo.png"><div class="barra" id="nBarra"></div><div class="txt"><div class="n1" id="n1">Sebastián Madariaga</div><div class="n2" id="n2">Kinesiólogo integrativo <span>· SebaMad</span></div></div><div class="luz" id="nLuz"></div></div>
   <div id="subs"></div>
@@ -235,12 +242,21 @@ const ZW = V ? 980 : 1360, ZH = V ? 700 : 780;
 
 // Burbuja: misma geometría que usa render-circulo.mjs
 // Abajo a la derecha en ambos formatos (en vertical, sobre la zona de botones de Reels/TikTok)
-const B = V ? { x: 1080 - 56 - 380, y: 1920 - 290 - 380, d: 380 } : { x: 1920 - 56 - 350, y: 1080 - 56 - 350, d: 350 };
+const R = params.get('estilo') === 'recorte';
+if (R) document.documentElement.classList.add('r');
+// Círculo: abajo a la derecha (en vertical, sobre la zona de botones de Reels/TikTok).
+// Recorte: figura de 900×1080 (proporción) apoyada en el borde inferior derecho.
+const B = R ? (V ? { x: 1080 - 620, y: 1920 - 744, w: 620, h: 744 } : { x: 1920 - 467 - 20, y: 1080 - 560, w: 467, h: 560 })
+  : V ? { x: 1080 - 56 - 380, y: 1920 - 290 - 380, d: 380 } : { x: 1920 - 56 - 350, y: 1080 - 56 - 350, d: 350 };
+if (R) B.recorte = true; else B.w = B.h = B.d;
 window.BURBUJA = B;
+Object.assign($('halo').style, { left: B.x + B.w * .02 + 'px', top: B.y - B.h * .02 + 'px', width: B.w * .96 + 'px', height: B.w * .96 + 'px' });
 Object.assign($('anillo').style, { left: B.x - 9 + 'px', top: B.y - 9 + 'px', width: B.d + 18 + 'px', height: B.d + 18 + 'px' });
 const nom = $('nombre');
 // En vertical va a la izquierda de la burbuja; en horizontal, encima, alineado a la derecha
-if (V) Object.assign(nom.style, { right: 1080 - B.x + 26 + 'px', top: B.y + B.d / 2 - 48 + 'px' });
+if (R && V) Object.assign(nom.style, { left: 40 + 'px', top: B.y + B.h * .62 + 'px' });
+else if (R) Object.assign(nom.style, { right: 1920 - B.x - 30 + 'px', top: 1080 - 210 + 'px' });
+else if (V) Object.assign(nom.style, { right: 1080 - B.x + 26 + 'px', top: B.y + B.d / 2 - 48 + 'px' });
 else Object.assign(nom.style, { right: 56 + 'px', top: B.y - 96 - 22 + 'px' });
 
 // Fondos: [desde, hasta, imagen, efecto]  efecto: foco (desenfoque→nítido), golpe (zoom de golpe), suave (fondo desenfocado)
@@ -425,6 +441,8 @@ function render(t) {
   const habla = k.subs.some((s) => t >= s.a && t < s.b + .1);
   const bo = 1 - tw(t, k.s7, .4);
   $('anillo').style.opacity = bo;
+  const res = habla ? .85 + .15 * Math.sin(t * 5.5) : .7;
+  $('halo').style.opacity = bo * res * tw(t, .2, .6); $('halo').style.transform = `scale(${.96 + .06 * res})`;
   // Rótulo: entra deslizando con desenfoque, la barra crece, el texto se revela y pasa un reflejo
   const nIn = tw(t, .4, .7), nb = tw(t, .6, .4, back), n1 = tw(t, .75, .5), n2 = tw(t, .95, .5);
   Object.assign($('nombre').style, { opacity: bo * clamp((t - .4) / .3), transform: `translateX(${(1 - nIn) * 80}px)`, filter: `blur(${(1 - nIn) * 12}px)` });
