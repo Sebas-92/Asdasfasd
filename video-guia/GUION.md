@@ -42,3 +42,12 @@ Solo se ve la cara de Sebastián en un círculo con anillo calipso que vibra mie
 El avatar de HeyGen (Avatar III) alterna plano cercano y plano medio cada 3-6 s, y en el círculo eso se ve como un corte. Antes de renderizar, `python3 video-guia/estabilizar.py video-guia/assets/avatar.mp4 video-guia/assets/cara.mp4` detecta cada salto, iguala el tamaño de la cara en todos los tramos (cara más lejos: `K = 2.15`, sube el valor para alejarla más) y hace un fundido de 5 cuadros en cada salto. Necesita `pip install "opencv-python-headless<5"`.
 
 `node video-guia/render-circulo.mjs video-guia/assets/cara.mp4 todos` → `salida/guia-circulo-16x9.mp4` y `salida/guia-circulo-9x16.mp4` (unos 4-5 min por formato).
+
+## Versión «recorte» (solo cara y hombros, sin fondo)
+
+Sin círculo ni fondo: la figura de Sebastián recortada, apoyada abajo a la derecha sobre las imágenes, con un halo calipso suave detrás que respira mientras habla y bordes que se desvanecen.
+
+1. `pip install onnxruntime "opencv-python-headless<5"` y descarga el modelo Robust Video Matting en `video-guia/assets/modelos/` (no se sube al repositorio):
+   `curl -L -o video-guia/assets/modelos/rvm_mobilenetv3_fp32.onnx https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx`
+2. `python3 video-guia/recortar.py video-guia/assets/avatar.mp4 video-guia/assets/cuerpo` → `cuerpo.mp4` (color + audio) y `cuerpo-alfa.mp4` (transparencia). Quita el fondo e iguala el encuadre entre los saltos de plano de HeyGen (unos 3 min).
+3. `node video-guia/render-circulo.mjs video-guia/assets/cuerpo.mp4 todos` → `salida/guia-recorte-16x9.mp4` y `salida/guia-recorte-9x16.mp4`. Al encontrar `cuerpo-alfa.mp4`, el script usa este estilo solo.

@@ -57,8 +57,12 @@ for a, b in zip(limites, limites[1:]):
     cajas += [(x0, y0, int(ancho), int(alto))] * (b - a)
     print(f"tramo {a/30:5.2f}-{b/30:5.2f}s cara {w:.0f}px → {int(ancho)}x{int(alto)} en ({x0},{y0})")
 
-degradado = np.ones((OH, 1), np.float32)
-n = int(OH * DESVANECER); degradado[-n:, 0] = np.linspace(1, 0, n) ** 1.5
+# Bordes suaves: abajo y a los lados (los hombros tocan los bordes del recorte)
+abajo = np.ones((OH, 1), np.float32)
+n = int(OH * DESVANECER); abajo[-n:, 0] = np.linspace(1, 0, n) ** 1.5
+lados = np.ones((1, OW), np.float32)
+m = int(OW * .09); lados[0, :m] = np.linspace(0, 1, m) ** 1.5; lados[0, -m:] = lados[0, :m][::-1]
+degradado = abajo * lados
 
 
 def ffmpeg(ruta, fmt, audio):
