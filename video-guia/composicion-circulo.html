@@ -43,7 +43,7 @@
   #marcoPortada { position:absolute; padding:16px; opacity:0; overflow:hidden; }
   #marcoPortada img { display:block; height:600px; border-radius:16px; }
   .v #marcoPortada img { height:520px; }
-  #brillo { position:absolute; top:-10%; height:120%; width:35%; transform:skewX(-20deg); background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0)); }
+  #brillo { position:absolute; top:-10%; height:120%; width:35%; transform:skewX(-20deg); background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.18), rgba(255,255,255,0)); }
   #tGuia { position:absolute; width:620px; opacity:0; }
   .v #tGuia { width:560px; }
   #tGuia h2 { font-size:84px; font-weight:850; letter-spacing:-.04em; line-height:.98; }
@@ -122,7 +122,7 @@
   #nombre .n1 { font-size:32px; font-weight:850; letter-spacing:-.02em; line-height:1.1; }
   #nombre .n2 { font-size:17px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--calipso); margin-top:6px; }
   #nombre .n2 span { color:var(--calipso-m); font-weight:600; }
-  #nombre .luz { position:absolute; top:0; height:100%; width:30%; left:-40%; transform:skewX(-20deg); background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0)); }
+  #nombre .luz { position:absolute; top:0; height:100%; width:30%; left:-40%; transform:skewX(-20deg); background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.12),rgba(255,255,255,0)); }
   /* Subtítulos karaoke */
   #subs { position:absolute; left:80px; width:1380px; bottom:70px; text-align:center; }
   .v #subs { left:50px; width:980px; bottom:auto; top:1070px; }
@@ -190,7 +190,7 @@
         <p>Conocimientos y herramientas prácticas sobre salud, movimiento y bienestar, directo a tu correo.</p>
         <div class="campo"><span id="email"></span><span class="caret" id="caret"></span><span class="ph" id="ph">Tu correo electrónico</span></div>
         <div class="check"><div class="box" id="box"></div><div>Acepto recibir la guía semanal y correos con información de salud y ofertas de los servicios de SebaMad. Puedo darme de baja cuando quiera.</div></div>
-        <div class="boton" id="boton">Quiero mi guía<div class="brilloBtn" id="brBtn" style="position:absolute;top:0;height:100%;width:30%;left:-40%;transform:skewX(-20deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.7),rgba(255,255,255,0))"></div></div>
+        <div class="boton" id="boton">Quiero mi guía<div class="brilloBtn" id="brBtn" style="position:absolute;top:0;height:100%;width:30%;left:-40%;transform:skewX(-20deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.28),rgba(255,255,255,0))"></div></div>
         <div id="gracias"><div class="ok">✓</div><h4>¡Gracias!</h4><p>Revisa tu correo</p></div>
       </div>
       <svg class="cursor" id="cursor" viewBox="0 0 32 50"><path d="M2 2 L2 40 L11 32 L18 48 L25 45 L18 29 L30 29Z" fill="#0A2832" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>
@@ -213,7 +213,7 @@
       <img class="logo" src="assets/img/logo.png">
       <h2>Tu Guía Integral de Salud, <em>gratis.</em></h2>
       <p>Y cada semana, una guía nueva en tu correo.</p>
-      <div class="cta">Quiero mi guía<div id="brCta" style="position:absolute;top:0;height:100%;width:30%;left:-40%;transform:skewX(-20deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.7),rgba(255,255,255,0))"></div></div>
+      <div class="cta">Quiero mi guía<div id="brCta" style="position:absolute;top:0;height:100%;width:30%;left:-40%;transform:skewX(-20deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.28),rgba(255,255,255,0))"></div></div>
       <div class="web">sebamad.cl · Guías</div>
     </div>
   </div>
@@ -327,7 +327,7 @@ function render(t) {
   // Barrido de luz y destello en cada corte
   let bx = -50, fl = 0;
   for (const c of CORTES) { if (t >= c - .1 && t < c + .6) bx = lerp(-50, 130, inOut((t - c + .1) / .9)); if (t >= c && t < c + .12) fl = .06 * (1 - (t - c) / .12); }
-  $('barrido').style.left = bx + '%'; $('flash').style.opacity = fl;
+  $('barrido').style.display = 'none'; $('flash').style.opacity = 0; // sin barrido ni destello en los cortes
 
   // A · palabras
   if (vis('sA', 0, k.s1b[3] + .9, t, .15)) for (let i = 0; i < 4; i++) {
