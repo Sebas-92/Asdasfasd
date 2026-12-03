@@ -34,3 +34,9 @@ Todo el contenido sale de tu página y de tu PDF; no hay cifras ni testimonios i
 - Que los correos semanales sigan este formato (título de un artículo/guía por semana) y que la Guía Integral se envíe al suscribirse.
 - Las fotos de banco de imágenes de tu biblioteca: confirma que su licencia permite usarlas en video publicitario.
 - El video está hecho con tu gemelo digital: conviene indicarlo si una plataforma lo exige (por ejemplo, la etiqueta de contenido generado con IA en Instagram o TikTok).
+
+## Versión «cara en círculo» (`composicion-circulo.html`, `render-circulo.mjs`)
+
+Solo se ve la cara de Sebastián en un círculo con anillo calipso que vibra mientras habla (abajo a la derecha en 16:9, arriba a la izquierda en 9:16). El resto de la pantalla son imágenes ligadas a cada frase, con efectos: enfoque (desenfoque → nítido), zoom de golpe en cada palabra, tarjetas de cristal esmerilado, foco de luz que se desplaza, barrido de luz y destello en los cortes, y subtítulos que resaltan la palabra que se está diciendo.
+
+`node video-guia/render-circulo.mjs video-guia/assets/avatar.mp4 todos` → `salida/guia-circulo-16x9.mp4` y `salida/guia-circulo-9x16.mp4` (unos 4-5 min por formato).

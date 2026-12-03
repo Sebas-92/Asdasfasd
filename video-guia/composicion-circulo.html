@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guía Integral SebaMad · círculo</title>
+<style>
+  :root { --marino:#0A2832; --petroleo:#0E7080; --calipso:#2CB6C4; --calipso-m:#B6E8EC; --calipso-c:#DDF5F7; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:#000; overflow:hidden; }
+  body { font-family:"Inter","Helvetica Neue",Arial,sans-serif; -webkit-font-smoothing:antialiased; color:#fff; }
+  #stage { position:relative; width:1920px; height:1080px; overflow:hidden; background:var(--marino); }
+  .v #stage { width:1080px; height:1920px; }
+  /* Fondos */
+  .bg { position:absolute; inset:-4%; width:108%; height:108%; object-fit:cover; opacity:0; will-change:transform,filter,opacity; }
+  #tinte { position:absolute; inset:0; background:rgba(6,28,36,.38); }
+  #foco { position:absolute; inset:0; pointer-events:none; }
+  #barrido { position:absolute; top:-20%; height:140%; width:28%; left:-40%; transform:skewX(-18deg); background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.38), rgba(255,255,255,0)); mix-blend-mode:screen; }
+  #flash { position:absolute; inset:0; background:#fff; opacity:0; }
+  /* Cristal */
+  .cristal { background:rgba(255,255,255,.13); -webkit-backdrop-filter:blur(26px) saturate(150%); backdrop-filter:blur(26px) saturate(150%); border:1.5px solid rgba(255,255,255,.38); border-radius:30px; box-shadow:0 20px 60px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.35); }
+  .cristal.oscuro { background:rgba(10,40,50,.42); }
+  #zona { position:absolute; left:100px; top:70px; width:1360px; height:780px; }
+  .v #zona { left:50px; top:610px; width:980px; height:700px; }
+  .esc { position:absolute; inset:0; opacity:0; }
+  .kicker { position:absolute; left:0; top:0; font-size:22px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; padding:12px 20px; border-radius:40px; }
+  .v .kicker { top:-60px; left:auto; right:0; }
+  /* A · palabras */
+  .palabra { position:absolute; left:0; bottom:40px; font-size:150px; font-weight:850; letter-spacing:-.05em; line-height:1; padding:18px 46px 30px; opacity:0; white-space:nowrap; }
+  .v .palabra { font-size:118px; bottom:auto; top:40px; padding:14px 36px 24px; }
+  .palabra b { color:var(--calipso); }
+  /* B · grilla */
+  .tile { position:absolute; overflow:hidden; padding:10px; opacity:0; }
+  .tile img { width:100%; height:100%; object-fit:cover; border-radius:22px; display:block; }
+  .tile span { position:absolute; left:26px; bottom:22px; font-size:28px; font-weight:800; background:rgba(10,40,50,.7); padding:6px 16px; border-radius:20px; }
+  #tConectados { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-size:58px; font-weight:850; letter-spacing:-.03em; padding:18px 40px; white-space:nowrap; opacity:0; }
+  /* C · sistema */
+  #red { position:absolute; inset:0; overflow:visible; }
+  .nodo { position:absolute; display:flex; align-items:center; gap:16px; padding:12px 26px 12px 12px; border-radius:60px; font-size:34px; font-weight:800; white-space:nowrap; opacity:0; }
+  .nodo img { width:74px; height:74px; border-radius:50%; object-fit:cover; }
+  #centro { position:absolute; width:230px; height:230px; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:40px; font-weight:850; line-height:1.05; opacity:0; text-align:center; }
+  #centro em { font-style:normal; color:var(--calipso); }
+  /* D · guía */
+  #marcoPortada { position:absolute; padding:16px; opacity:0; overflow:hidden; }
+  #marcoPortada img { display:block; height:600px; border-radius:16px; }
+  .v #marcoPortada img { height:520px; }
+  #brillo { position:absolute; top:-10%; height:120%; width:35%; transform:skewX(-20deg); background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0)); }
+  #tGuia { position:absolute; width:620px; opacity:0; }
+  .v #tGuia { width:560px; }
+  #tGuia h2 { font-size:84px; font-weight:850; letter-spacing:-.04em; line-height:.98; }
+  .v #tGuia h2 { font-size:64px; }
+  #tGuia h2 em { font-style:normal; color:var(--calipso); }
+  .badge { display:inline-block; margin-top:26px; font-size:28px; font-weight:850; color:var(--marino); background:var(--calipso); padding:12px 24px; border-radius:40px; }
+  /* E · páginas */
+  .hoja { position:absolute; padding:14px; opacity:0; overflow:hidden; }
+  .hoja .recorte { width:100%; height:100%; overflow:hidden; border-radius:14px; background:#fff; position:relative; }
+  .hoja .recorte img { position:absolute; left:0; top:0; width:100%; transform-origin:0 0; }
+  .etiqueta { position:absolute; font-size:44px; font-weight:850; letter-spacing:-.02em; padding:16px 30px; border-radius:50px; white-space:nowrap; opacity:0; }
+  .etiqueta b { color:var(--calipso); margin-right:14px; }
+  .tick { position:absolute; width:46px; height:46px; border-radius:50%; background:var(--calipso); color:var(--marino); font-size:30px; font-weight:900; display:flex; align-items:center; justify-content:center; opacity:0; }
+  #contador { position:absolute; text-align:center; padding:26px 44px; opacity:0; }
+  #contador .n { font-size:190px; font-weight:900; letter-spacing:-.06em; line-height:.9; color:#fff; }
+  #contador .l { font-size:42px; font-weight:800; color:var(--calipso-m); }
+  .v #contador .n { font-size:150px; }
+  /* F · gratis */
+  #gratis { position:absolute; left:50%; top:50%; font-size:260px; font-weight:900; letter-spacing:-.06em; padding:10px 70px 40px; border-radius:60px; opacity:0; white-space:nowrap; }
+  .v #gratis { font-size:190px; }
+  /* G · formulario */
+  #form { position:absolute; width:900px; padding:50px 56px; opacity:0; }
+  .v #form { width:960px; padding:44px 46px; }
+  #form .url { display:inline-block; font-size:20px; font-weight:700; padding:8px 18px; border-radius:20px; background:rgba(255,255,255,.18); }
+  #form h3 { font-size:54px; font-weight:850; letter-spacing:-.03em; line-height:1.05; margin-top:22px; }
+  #form p { font-size:24px; color:var(--calipso-c); margin-top:14px; line-height:1.35; }
+  .campo { margin-top:30px; height:80px; border-radius:18px; background:rgba(255,255,255,.92); color:var(--marino); display:flex; align-items:center; padding:0 26px; font-size:30px; font-weight:600; }
+  .campo .ph { color:#7E9AA0; }
+  .caret { display:inline-block; width:3px; height:34px; background:var(--marino); margin-left:2px; }
+  .check { display:flex; gap:14px; margin-top:22px; font-size:19px; color:var(--calipso-c); line-height:1.35; }
+  .check .box { flex:none; width:30px; height:30px; border-radius:8px; border:2px solid rgba(255,255,255,.7); display:flex; align-items:center; justify-content:center; font-weight:900; color:var(--marino); }
+  .boton { position:relative; overflow:hidden; margin-top:28px; height:84px; border-radius:42px; background:var(--calipso); color:var(--marino); font-size:32px; font-weight:850; display:flex; align-items:center; justify-content:center; }
+  #gracias { position:absolute; inset:0; border-radius:30px; display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(10,40,50,.55); opacity:0; }
+  #gracias .ok { width:130px; height:130px; border-radius:50%; background:var(--calipso); color:var(--marino); font-size:80px; font-weight:900; display:flex; align-items:center; justify-content:center; }
+  #gracias h4 { font-size:64px; font-weight:850; margin-top:24px; }
+  #gracias p { font-size:28px; color:var(--calipso-m); margin-top:8px; }
+  .cursor { position:absolute; width:42px; }
+  .chispa { position:absolute; width:14px; height:14px; border-radius:4px; background:var(--calipso); opacity:0; }
+  /* H · bandeja */
+  .mail { position:absolute; width:980px; height:126px; display:flex; align-items:center; gap:22px; padding:0 26px 0 14px; border-radius:26px; opacity:0; }
+  .v .mail { width:980px; }
+  .mail img { flex:none; width:98px; height:98px; border-radius:18px; object-fit:cover; }
+  .mail .tx { flex:1; min-width:0; }
+  .mail .de { font-size:19px; font-weight:700; color:var(--calipso-m); }
+  .mail .as { font-size:29px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:4px; }
+  .mail .tag { flex:none; font-size:19px; font-weight:850; color:var(--marino); background:var(--calipso); padding:8px 16px; border-radius:20px; }
+  .pill { position:absolute; font-size:40px; font-weight:850; padding:14px 30px; border-radius:50px; opacity:0; white-space:nowrap; }
+  /* I · cierre */
+  #cierre { position:absolute; inset:0; opacity:0; }
+  #cierre .panel { position:absolute; left:120px; top:150px; width:1000px; padding:60px 64px; }
+  .v #cierre .panel { left:50px; top:880px; width:980px; padding:50px 50px; }
+  #cierre .logo { width:120px; height:120px; border-radius:50%; background:#fff; padding:14px; }
+  #cierre h2 { font-size:90px; font-weight:850; letter-spacing:-.04em; line-height:1; margin-top:30px; }
+  .v #cierre h2 { font-size:80px; }
+  #cierre h2 em { font-style:normal; color:var(--calipso); }
+  #cierre p { font-size:34px; color:var(--calipso-c); margin-top:22px; }
+  #cierre .cta { position:relative; overflow:hidden; display:inline-block; margin-top:38px; font-size:40px; font-weight:850; color:var(--marino); background:var(--calipso); padding:24px 50px; border-radius:50px; }
+  #cierre .web { font-size:42px; font-weight:850; margin-top:26px; }
+  #cierre .portada { position:absolute; right:150px; top:130px; height:820px; border-radius:18px; border:1.5px solid rgba(255,255,255,.4); }
+  .v #cierre .portada { right:auto; left:290px; top:150px; height:700px; }
+  /* Burbuja (el video de la cara se superpone con ffmpeg) */
+  #anillo { position:absolute; border-radius:50%; }
+  #anillo .borde { position:absolute; inset:0; border-radius:50%; border:7px solid var(--calipso); }
+  #anillo .onda { position:absolute; inset:0; border-radius:50%; border:4px solid rgba(44,182,196,.8); }
+  #nombre { position:absolute; font-size:21px; font-weight:800; padding:10px 20px; border-radius:30px; white-space:nowrap; }
+  #nombre span { color:var(--calipso-m); font-weight:600; }
+  /* Subtítulos karaoke */
+  #subs { position:absolute; left:80px; width:1380px; bottom:70px; text-align:center; }
+  .v #subs { left:50px; width:980px; bottom:auto; top:1400px; }
+  #subs .w { display:inline-block; font-size:54px; font-weight:850; letter-spacing:-.01em; margin:0 6px; padding:2px 12px 6px; border-radius:12px; text-shadow:0 3px 14px rgba(0,0,0,.65), 0 0 2px rgba(0,0,0,.9); }
+  .v #subs .w { font-size:60px; }
+  #subs .w.on { background:var(--calipso); color:var(--marino); text-shadow:none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="fondos"></div>
+  <div id="tinte"></div>
+  <div id="foco"></div>
+  <div id="barrido"></div>
+
+  <div id="zona">
+    <!-- A -->
+    <div class="esc" id="sA">
+      <div class="palabra cristal oscuro" id="w0">Tu <b>dolor</b></div>
+      <div class="palabra cristal oscuro" id="w1">Tu <b>sueño</b></div>
+      <div class="palabra cristal oscuro" id="w2">Lo que <b>comes</b></div>
+      <div class="palabra cristal oscuro" id="w3">Tu <b>estrés</b></div>
+    </div>
+    <!-- B -->
+    <div class="esc" id="sB">
+      <div class="tile cristal" id="t0"><img src="assets/img/rodilla.jpg"><span>Dolor</span></div>
+      <div class="tile cristal" id="t1"><img src="assets/img/c-sueno.jpg"><span>Sueño</span></div>
+      <div class="tile cristal" id="t2"><img src="assets/img/c-comida.jpg"><span>Alimentación</span></div>
+      <div class="tile cristal" id="t3"><img src="assets/img/c-emociones.jpg"><span>Estrés</span></div>
+      <div class="cristal oscuro" id="tConectados">están <span style="color:#2CB6C4">conectados</span></div>
+    </div>
+    <!-- C -->
+    <div class="esc" id="sC">
+      <svg id="red"></svg>
+      <div class="nodo cristal" id="n0"><img src="assets/img/rodilla.jpg">Dolor</div>
+      <div class="nodo cristal" id="n1"><img src="assets/img/c-sueno.jpg">Sueño</div>
+      <div class="nodo cristal" id="n2"><img src="assets/img/c-comida.jpg">Alimentación</div>
+      <div class="nodo cristal" id="n3"><img src="assets/img/c-emociones.jpg">Estrés</div>
+      <div class="cristal oscuro" id="centro">Tu<em>salud</em></div>
+      <div class="kicker cristal" id="kC">Un solo sistema</div>
+    </div>
+    <!-- D -->
+    <div class="esc" id="sD">
+      <div class="cristal" id="marcoPortada"><img src="assets/img/portada-hd.jpg"><div id="brillo"></div></div>
+      <div id="tGuia"><h2>Guía Integral de <em>Salud</em></h2><div class="badge">GRATIS · PDF de 16 páginas</div></div>
+    </div>
+    <!-- E -->
+    <div class="esc" id="sE">
+      <div class="hoja cristal" id="h0"><div class="recorte"><img src="assets/img/guia-p3-03.jpg"></div></div>
+      <div class="hoja cristal" id="h1"><div class="recorte"><img src="assets/img/guia-p2-02.jpg"></div></div>
+      <div class="hoja cristal" id="h2"><div class="recorte"><img src="assets/img/guia-p15-15.jpg"></div></div>
+      <div class="tick" id="k0">✓</div><div class="tick" id="k1">✓</div><div class="tick" id="k2">✓</div>
+      <div class="etiqueta cristal oscuro" id="e0"><b>1</b>Test inicial</div>
+      <div class="etiqueta cristal oscuro" id="e1"><b>2</b>Mapas de tus patrones</div>
+      <div class="etiqueta cristal oscuro" id="e2"><b>3</b>Plan de 14 días</div>
+      <div class="cristal oscuro" id="contador"><div class="n" id="num">1</div><div class="l">días de plan guiado</div></div>
+    </div>
+    <!-- F -->
+    <div class="esc" id="sF"><div class="cristal oscuro" id="gratis">GRATIS</div></div>
+    <!-- G -->
+    <div class="esc" id="sG">
+      <div class="cristal oscuro" id="form">
+        <span class="url">sebamad.cl · Guías</span>
+        <h3>Una guía de salud cada semana, gratis</h3>
+        <p>Conocimientos y herramientas prácticas sobre salud, movimiento y bienestar, directo a tu correo.</p>
+        <div class="campo"><span id="email"></span><span class="caret" id="caret"></span><span class="ph" id="ph">Tu correo electrónico</span></div>
+        <div class="check"><div class="box" id="box"></div><div>Acepto recibir la guía semanal y correos con información de salud y ofertas de los servicios de SebaMad. Puedo darme de baja cuando quiera.</div></div>
+        <div class="boton" id="boton">Quiero mi guía<div class="brilloBtn" id="brBtn" style="position:absolute;top:0;height:100%;width:30%;left:-40%;transform:skewX(-20deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.7),rgba(255,255,255,0))"></div></div>
+        <div id="gracias"><div class="ok">✓</div><h4>¡Gracias!</h4><p>Revisa tu correo</p></div>
+      </div>
+      <svg class="cursor" id="cursor" viewBox="0 0 32 50"><path d="M2 2 L2 40 L11 32 L18 48 L25 45 L18 29 L30 29Z" fill="#0A2832" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>
+      <div id="chispas"></div>
+    </div>
+    <!-- H -->
+    <div class="esc" id="sH">
+      <div class="kicker cristal" id="kH">Tu correo · cada semana</div>
+      <div class="mail cristal oscuro" id="m0"><img src="assets/img/portada-hd.jpg" style="object-position:50% 20%"><div class="tx"><div class="de">SebaMad</div><div class="as">Tu Guía Integral de Salud (PDF)</div></div><div class="tag">Nuevo</div></div>
+      <div class="mail cristal oscuro" id="m1"><img src="assets/img/lesion.jpg"><div class="tx"><div class="de">SebaMad · guía semanal</div><div class="as">Lesión reciente: qué hacer en las primeras 72 horas</div></div></div>
+      <div class="mail cristal oscuro" id="m2"><img src="assets/img/tobillo.jpg"><div class="tx"><div class="de">SebaMad · guía semanal</div><div class="as">¿Cuánto tarda en sanar una lesión?</div></div></div>
+      <div class="mail cristal oscuro" id="m3"><img src="assets/img/banda.jpg"><div class="tx"><div class="de">SebaMad · guía semanal</div><div class="as">Calentamiento antes de entrenar: fases RAMP</div></div></div>
+      <div class="pill cristal" id="p0">Salud</div><div class="pill cristal" id="p1">Movimiento</div><div class="pill cristal" id="p2">Bienestar</div>
+    </div>
+  </div>
+
+  <div id="cierre">
+    <img class="portada" src="assets/img/portada-hd.jpg">
+    <div class="panel cristal oscuro">
+      <img class="logo" src="assets/img/logo.png">
+      <h2>Tu Guía Integral de Salud, <em>gratis.</em></h2>
+      <p>Y cada semana, una guía nueva en tu correo.</p>
+      <div class="cta">Quiero mi guía<div id="brCta" style="position:absolute;top:0;height:100%;width:30%;left:-40%;transform:skewX(-20deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.7),rgba(255,255,255,0))"></div></div>
+      <div class="web">sebamad.cl · Guías</div>
+    </div>
+  </div>
+
+  <div id="anillo"><div class="onda" id="onda1"></div><div class="onda" id="onda2"></div><div class="borde"></div></div>
+  <div id="nombre" class="cristal oscuro">Sebastián Madariaga <span>· Kinesiólogo</span></div>
+  <div id="subs"></div>
+  <div id="flash"></div>
+</div>
+
+<script src="cues.js"></script>
+<script>
+const params = new URLSearchParams(location.search);
+const V = params.get('formato') === 'vertical';
+if (V) document.documentElement.classList.add('v');
+const C = window.CUES;
+const $ = (id) => document.getElementById(id);
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const out = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const inOut = (x) => { x = clamp(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
+const back = (x) => { x = clamp(x); const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const tw = (t, a, d = .5, f = out) => f((t - a) / d);
+const lerp = (a, b, p) => a + (b - a) * p;
+const ZW = V ? 980 : 1360, ZH = V ? 700 : 780;
+
+// Burbuja: misma geometría que usa render-circulo.mjs
+const B = V ? { x: 56, y: 170, d: 380 } : { x: 1920 - 56 - 330, y: 1080 - 56 - 330, d: 330 };
+window.BURBUJA = B;
+Object.assign($('anillo').style, { left: B.x - 9 + 'px', top: B.y - 9 + 'px', width: B.d + 18 + 'px', height: B.d + 18 + 'px' });
+const nom = $('nombre');
+if (V) Object.assign(nom.style, { left: B.x + B.d + 24 + 'px', top: B.y + B.d / 2 - 26 + 'px' });
+else Object.assign(nom.style, { right: 56 + 'px', top: B.y - 70 + 'px' });
+
+// Fondos: [desde, hasta, imagen, efecto]  efecto: foco (desenfoque→nítido), golpe (zoom de golpe), suave (fondo desenfocado)
+const k = C;
+const FONDOS = [
+  [0, k.s1b[1], 'rodilla.jpg', 'foco'],
+  [k.s1b[1], k.s1b[2], 'c-sueno.jpg', 'golpe'],
+  [k.s1b[2], k.s1b[3], 'c-comida.jpg', 'golpe'],
+  [k.s1b[3], k.s1b[3] + .9, 'c-emociones.jpg', 'golpe'],
+  [k.s1b[3] + .9, k.s2b, 'calma.jpg', 'suave'],
+  [k.s2b, k.s3, 'ejercicio.jpg', 'suave'],
+  [k.s3, k.s4, 'portada-hd.jpg', 'suave'],
+  [k.s4, k.s4b[1], 'hombro.jpg', 'suave'],
+  [k.s4b[1], k.s4b[2], 'c-emociones.jpg', 'suave'],
+  [k.s4b[2], k.s5, 'c-movimiento.jpg', 'suave'],
+  [k.s5, k.s5 + .9, 'c-comida.jpg', 'golpe'],
+  [k.s5 + .9, k.s6, 'deporte.jpg', 'suave'],
+  [k.s6, k.s6 + 2.2, 'lesion.jpg', 'suave'],
+  [k.s6 + 2.2, k.s6 + 4.4, 'banda.jpg', 'suave'],
+  [k.s6 + 4.4, k.s7, 'c-sueno.jpg', 'suave'],
+  [k.s7, 999, 'portada-hd.jpg', 'suave'],
+];
+$('fondos').innerHTML = FONDOS.map((f, i) => `<img class="bg" id="bg${i}" src="assets/img/${f[2]}">`).join('');
+const CORTES = FONDOS.map((f) => f[0]).filter((x) => x > 0);
+
+// Red del sistema
+const NP = V ? [[90, 90], [620, 40], [40, 520], [600, 560]] : [[60, 120], [1000, 60], [80, 600], [980, 620]];
+const CEN = V ? [490, 380] : [680, 400];
+const AN = V ? [[240, 250], [740, 250], [240, 520], [740, 520]] : [[380, 260], [980, 260], [380, 560], [980, 560]];
+$('red').innerHTML = AN.map((p, i) => `<line id="l${i}" x1="${CEN[0]}" y1="${CEN[1]}" x2="${p[0]}" y2="${p[1]}" stroke="#2CB6C4" stroke-width="5" stroke-linecap="round"/>`).join('');
+
+// Chispas del clic
+$('chispas').innerHTML = Array.from({ length: 14 }, (_, i) => `<div class="chispa" id="ch${i}"></div>`).join('');
+
+function vis(id, a, b, t, fade = .3) {
+  const el = $(id); const o = t < a || t >= b ? 0 : Math.min(clamp((t - a) / fade), clamp((b - t) / fade));
+  el.style.opacity = o; el.style.visibility = o > 0 ? 'visible' : 'hidden'; return o > 0;
+}
+function pop(el, t, a, extra = '') { // entrada con desenfoque y rebote
+  const p = back((t - a) / .55), q = clamp((t - a) / .35);
+  el.style.opacity = q; el.style.filter = `blur(${(1 - q) * 14}px)`;
+  el.style.transform = `${extra} scale(${.82 + .18 * p})`;
+}
+function ruta(t, kf) {
+  if (t <= kf[0][0]) return kf[0].slice(1);
+  for (let i = 0; i < kf.length - 1; i++) if (t < kf[i+1][0]) { const p = inOut((t - kf[i][0]) / (kf[i+1][0] - kf[i][0])); return kf[i].slice(1).map((v, j) => lerp(v, kf[i+1][j+1], p)); }
+  return kf[kf.length-1].slice(1);
+}
+
+function render(t) {
+  // Fondos con efectos
+  FONDOS.forEach(([a, b, , fx], i) => {
+    const el = $('bg' + i); const on = t >= a - .25 && t < b + .25;
+    el.style.display = on ? 'block' : 'none'; if (!on) return;
+    const o = Math.min(clamp((t - a + .25) / .3), clamp((b + .25 - t) / .3));
+    const p = clamp((t - a) / Math.max(1, b - a));
+    let blur = 0, s = 1.0 + .06 * p, x = (i % 2 ? -1 : 1) * 18 * p;
+    if (fx === 'foco') { blur = 26 * (1 - tw(t, a + .1, 1.0, inOut)); s = 1.12 - .1 * tw(t, a, 1.4, inOut); }
+    if (fx === 'golpe') { const g = tw(t, a, .35, out); s = 1.3 - .25 * g + .03 * p; blur = 10 * (1 - g); }
+    if (fx === 'suave') { blur = 14; }
+    el.style.opacity = o; el.style.filter = `blur(${blur}px) brightness(${fx === 'suave' ? .78 : .95})`;
+    el.style.transform = `translateX(${x}px) scale(${s})`;
+  });
+  // Foco de luz que se desplaza
+  const fx = 50 + Math.sin(t * .6) * 18, fy = 42 + Math.cos(t * .45) * 10;
+  $('foco').style.background = `radial-gradient(ellipse 60% 55% at ${fx}% ${fy}%, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 45%, rgba(3,18,24,.62) 100%)`;
+  $('tinte').style.opacity = t < k.s1b[3] + .9 ? .35 : 1;
+  // Barrido de luz y destello en cada corte
+  let bx = -40, fl = 0;
+  for (const c of CORTES) { if (t >= c - .1 && t < c + .6) bx = lerp(-40, 130, inOut((t - c + .1) / .7)); if (t >= c && t < c + .12) fl = .18 * (1 - (t - c) / .12); }
+  $('barrido').style.left = bx + '%'; $('flash').style.opacity = fl;
+
+  // A · palabras
+  if (vis('sA', 0, k.s1b[3] + .9, t, .15)) for (let i = 0; i < 4; i++) {
+    const a = k.s1b[i], b = i < 3 ? k.s1b[i + 1] : k.s1b[3] + .9, el = $('w' + i);
+    if (t >= a && t < b) pop(el, t, a); else el.style.opacity = 0;
+  }
+  // B · grilla conectada
+  if (vis('sB', k.s1b[3] + .9, k.s2, t, .15)) {
+    const a = k.s1b[3] + .9, gw = V ? 470 : 640, gh = V ? 330 : 360, gx = V ? 0 : 20, gy = V ? 10 : 20, gap = V ? 30 : 40;
+    for (let i = 0; i < 4; i++) { const el = $('t' + i);
+      Object.assign(el.style, { left: gx + (i % 2) * (gw + gap) + 'px', top: gy + Math.floor(i / 2) * (gh + gap) + 'px', width: gw + 'px', height: gh + 'px' });
+      pop(el, t, a + i * .08); }
+    pop($('tConectados'), t, a + .35, 'translate(-50%,-50%)');
+  }
+  // C · sistema
+  if (vis('sC', k.s2, k.s3, t)) {
+    const junta = tw(t, k.s2b, 1.1, inOut);
+    for (let i = 0; i < 4; i++) { const el = $('n' + i), a = k.s2 + .2 + i * .22;
+      const dx = Math.sin(t * 1.3 + i) * 10 * (1 - junta), dy = Math.cos(t * 1.1 + i) * 8 * (1 - junta);
+      const [x, y] = [lerp(NP[i][0], AN[i][0] - el.offsetWidth / 2, junta), lerp(NP[i][1], AN[i][1] - el.offsetHeight / 2, junta)];
+      el.style.left = x + dx + 'px'; el.style.top = y + dy + 'px'; pop(el, t, a); }
+    const L = tw(t, k.s2b + .6, .8);
+    for (let i = 0; i < 4; i++) { const l = $('l' + i); const len = Math.hypot(AN[i][0] - CEN[0], AN[i][1] - CEN[1]); l.style.strokeDasharray = len; l.style.strokeDashoffset = len * (1 - L); l.style.filter = 'drop-shadow(0 0 8px #2CB6C4)'; }
+    const ce = $('centro'); ce.style.left = CEN[0] - 115 + 'px'; ce.style.top = CEN[1] - 115 + 'px';
+    pop(ce, t, k.s2b + .5);
+    const pulso = t > k.s3 - .9 ? 1 + Math.max(0, Math.sin((t - k.s3 + .9) * 9)) * .06 : 1;
+    if (t > k.s2b + 1.1) { ce.style.transform = `scale(${pulso})`; ce.style.boxShadow = `0 0 ${40 * (pulso - .95) * 10}px rgba(44,182,196,.7)`; }
+    pop($('kC'), t, k.s2b + .2);
+  }
+  // D · guía
+  if (vis('sD', k.s3, k.s4, t)) {
+    const m = $('marcoPortada'), g = $('tGuia');
+    if (V) { m.style.left = (ZW - 400) / 2 + 'px'; m.style.top = '0px'; g.style.left = '-20px'; g.style.top = '420px'; }
+    else { m.style.left = '60px'; m.style.top = '40px'; g.style.left = '620px'; g.style.top = '190px'; }
+    pop(m, t, k.s3); m.style.transform += ` rotate(${-3 + 3 * tw(t, k.s3, .8)}deg)`;
+    $('brillo').style.left = lerp(-60, 140, inOut((t - k.s3 - .5) / .9)) + '%';
+    const q = tw(t, k.s3 + .3, .6); g.style.opacity = q; g.style.transform = `translateX(${(1 - q) * 60}px)`; g.style.filter = `blur(${(1 - q) * 10}px)`;
+    if (V) { g.style.zIndex = 3; g.style.background = 'rgba(10,40,50,.55)'; g.style.padding = '24px 30px'; g.style.borderRadius = '26px'; g.style.backdropFilter = 'blur(20px)'; }
+  }
+  // E · páginas
+  if (vis('sE', k.s4, k.s5, t)) {
+    const hw = V ? 600 : 620, hh = V ? 600 : 700;
+    for (let i = 0; i < 3; i++) {
+      const a = k.s4b[i], b = i < 2 ? k.s4b[i + 1] : k.s5, el = $('h' + i), on = t >= a - .1 && t < b + .3;
+      el.style.width = hw + 'px'; el.style.height = hh + 'px';
+      el.style.left = (V ? (ZW - hw) / 2 : 90) + 'px'; el.style.top = (V ? 40 : 40) + 'px';
+      if (!on) { el.style.opacity = 0; } else {
+        const salida = clamp((t - b) / .3);
+        pop(el, t, a); el.style.opacity = Math.min(+el.style.opacity, 1 - salida);
+        el.style.transform += ` translateX(${-salida * 120}px)`;
+        // foco: zoom lento hacia una zona de la página
+        const z = 1 + .55 * tw(t, a + .4, Math.max(1, b - a), inOut);
+        const img = el.querySelector('img'); const zy = [0.08, 0.32, 0.05][i];
+        img.style.transform = `translate(${-(z - 1) * hw * .3}px, ${-zy * hw * 1.414 * z}px) scale(${z})`;
+      }
+      const e = $('e' + i); e.style.left = (V ? (ZW - e.offsetWidth) / 2 : 760) + 'px'; e.style.top = (V ? 662 : 120) + 'px';
+      if (t >= a && t < b) pop(e, t, a + .15); else e.style.opacity = 0;
+    }
+    // checks sobre el test
+    for (let j = 0; j < 3; j++) { const el = $('k' + j), a = k.s4 + .9 + j * .45;
+      el.style.left = (V ? (ZW - hw) / 2 + hw - 120 : 90 + hw - 110) + 'px'; el.style.top = (V ? 200 + j * 90 : 220 + j * 100) + 'px';
+      if (t >= a && t < k.s4b[1]) pop(el, t, a); else el.style.opacity = 0; }
+    // contador 14 días
+    const c = $('contador'); c.style.left = (V ? ZW - 380 : 790) + 'px'; c.style.top = (V ? 300 : 260) + 'px'; c.style.zIndex = 5;
+    if (t >= k.s4b[2] + .3) { pop(c, t, k.s4b[2] + .3); $('num').textContent = Math.max(1, Math.round(14 * tw(t, k.s4b[2] + .4, 1.4, inOut))); } else c.style.opacity = 0;
+  }
+  // F · GRATIS
+  if (vis('sF', k.s5, k.s5 + .9, t, .1)) {
+    const g = $('gratis'), p = tw(t, k.s5, .3, back), sh = t < k.s5 + .45 ? Math.sin(t * 90) * 6 * (1 - (t - k.s5) / .45) : 0;
+    g.style.opacity = clamp((t - k.s5) / .1); g.style.transform = `translate(calc(-50% + ${sh}px), -50%) scale(${1.6 - .6 * p})`;
+  }
+  // G · formulario
+  if (vis('sG', k.s5 + .9, k.s6, t)) {
+    const f = $('form'); f.style.left = (V ? 10 : 230) + 'px'; f.style.top = (V ? -20 : 20) + 'px';
+    pop(f, t, k.s5 + .9);
+    const correo = 'tunombre@correo.cl', n = Math.floor(clamp((t - (k.s5 + 1.5)) / 1.4) * correo.length);
+    $('email').textContent = correo.slice(0, n); $('ph').style.display = n ? 'none' : 'inline';
+    $('caret').style.opacity = Math.sin(t * 9) > 0 ? 1 : 0;
+    const tCheck = k.s5 + 3.2, tClick = k.s5 + 4.4;
+    $('box').style.background = t >= tCheck ? '#2CB6C4' : 'transparent'; $('box').textContent = t >= tCheck ? '✓' : '';
+    const r = f.getBoundingClientRect(), z = $('zona').getBoundingClientRect();
+    const bx = r.left - z.left, by = r.top - z.top, btn = $('boton').getBoundingClientRect(), chk = $('box').getBoundingClientRect();
+    const P = (el) => [el.left - z.left + el.width / 2, el.top - z.top + el.height / 2];
+    const [cx1, cy1] = P(chk), [cx2, cy2] = P(btn);
+    const [cx, cy] = ruta(t, [[k.s5 + 1, bx + r.width + 80, by + r.height], [tCheck - .3, cx1, cy1], [tCheck + .2, cx1, cy1], [tClick - .15, cx2, cy2], [k.s6, cx2, cy2]]);
+    $('cursor').style.left = cx + 'px'; $('cursor').style.top = cy + 'px'; $('cursor').style.opacity = t < tClick + .5 ? 1 : 0;
+    $('boton').style.transform = t >= tClick && t < tClick + .15 ? 'scale(.95)' : 'scale(1)';
+    $('brBtn').style.left = lerp(-40, 140, ((t - k.s5) % 1.6) / 1.6) + '%';
+    $('gracias').style.opacity = tw(t, tClick + .35, .35);
+    for (let i = 0; i < 14; i++) { const ang = i / 14 * Math.PI * 2, p = tw(t, tClick, .8); const d = 30 + p * 170;
+      Object.assign($('ch' + i).style, { left: cx2 + Math.cos(ang) * d + 'px', top: cy2 + Math.sin(ang) * d + 'px', opacity: t > tClick ? 1 - p : 0, transform: `rotate(${p * 200}deg)` }); }
+  }
+  // H · bandeja
+  if (vis('sH', k.s6, k.s7 + .3, t)) {
+    pop($('kH'), t, k.s6 + .1);
+    for (let i = 0; i < 4; i++) { const el = $('m' + i), a = k.s6 + .3 + i * .55;
+      el.style.left = (V ? 0 : 190) + 'px'; el.style.top = (V ? 30 + i * 146 : 90 + i * 146) + 'px';
+      pop(el, t, a, `translateY(${(1 - tw(t, a, .5)) * -50}px)`); }
+    const pw = V ? [[20, 620], [330, 620], [700, 620]] : [[230, 700], [500, 700], [880, 700]];
+    const tp = [k.subs.find((s) => /salud, movimiento/.test(s.txt))?.a ?? k.s6 + 3, null, null];
+    const base = tp[0];
+    for (let i = 0; i < 3; i++) { const el = $('p' + i), a = base + i * .45; el.style.left = pw[i][0] + 'px'; el.style.top = pw[i][1] + 'px'; if (t >= a) pop(el, t, a); else el.style.opacity = 0; }
+  }
+  // I · cierre
+  const ci = tw(t, k.s7, .6, inOut); $('cierre').style.opacity = ci; $('cierre').style.display = ci > 0 ? 'block' : 'none';
+  if (ci > 0) { const pnl = $('cierre').querySelector('.panel'); pop(pnl, t, k.s7 + .1);
+    $('cierre').querySelector('.portada').style.transform = `scale(${1.08 - .08 * tw(t, k.s7, 1.2)}) rotate(${3 - 3 * tw(t, k.s7, 1)}deg)`;
+    $('brCta').style.left = lerp(-40, 140, ((t - k.s7) % 1.4) / 1.4) + '%'; }
+
+  // Burbuja: anillo con ondas mientras habla
+  const habla = k.subs.some((s) => t >= s.a && t < s.b + .1);
+  const bo = 1 - tw(t, k.s7, .4);
+  $('anillo').style.opacity = bo; $('nombre').style.opacity = bo * tw(t, .3, .5);
+  [0, .5].forEach((ph, j) => { const p = ((t * .9) + ph) % 1; const el = $('onda' + (j + 1)); el.style.transform = `scale(${1 + p * .28})`; el.style.opacity = habla ? (1 - p) * .9 : 0; });
+
+  // Subtítulos karaoke
+  const seg = k.subs.find((s) => t >= s.a && t < s.b + .12);
+  const sub = $('subs');
+  if (seg && t < k.s7) {
+    const palabras = seg.txt.split(/\s+/); const total = seg.txt.length; let acc = 0;
+    const r = clamp((t - seg.a) / (seg.b - seg.a)) * total;
+    sub.innerHTML = palabras.map((w) => { const ini = acc; acc += w.length + 1; return `<span class="w${r >= ini && r < acc ? ' on' : ''}">${w}</span>`; }).join(' ');
+    const q = tw(t, seg.a, .15); sub.style.opacity = q; sub.style.transform = `translateY(${(1 - q) * 14}px)`;
+  } else sub.innerHTML = '';
+}
+window.render = render; window.DURACION = C.fin;
+render(params.has('t') ? +params.get('t') : 0);
+</script>
+</body>
+</html>
