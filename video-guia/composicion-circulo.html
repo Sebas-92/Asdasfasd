@@ -20,7 +20,7 @@
   .cristal { background:rgba(255,255,255,.13); -webkit-backdrop-filter:blur(26px) saturate(150%); backdrop-filter:blur(26px) saturate(150%); border:1.5px solid rgba(255,255,255,.38); border-radius:30px; box-shadow:0 20px 60px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.35); }
   .cristal.oscuro { background:rgba(10,40,50,.42); }
   #zona { position:absolute; left:100px; top:70px; width:1360px; height:780px; }
-  .v #zona { left:50px; top:610px; width:980px; height:700px; }
+  .v #zona { left:50px; top:300px; width:980px; height:700px; }
   .esc { position:absolute; inset:0; opacity:0; }
   .kicker { position:absolute; left:0; top:0; font-size:22px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; padding:12px 20px; border-radius:40px; }
   .v .kicker { top:-60px; left:auto; right:0; }
@@ -108,11 +108,18 @@
   #anillo { position:absolute; border-radius:50%; }
   #anillo .borde { position:absolute; inset:0; border-radius:50%; border:7px solid var(--calipso); }
   #anillo .onda { position:absolute; inset:0; border-radius:50%; border:4px solid rgba(44,182,196,.8); }
-  #nombre { position:absolute; font-size:21px; font-weight:800; padding:10px 20px; border-radius:30px; white-space:nowrap; }
-  #nombre span { color:var(--calipso-m); font-weight:600; }
+  /* Rótulo del nombre */
+  #nombre { position:absolute; display:flex; align-items:center; gap:18px; padding:16px 30px 16px 16px; border-radius:24px; white-space:nowrap; overflow:hidden; }
+  #nombre .logo { flex:none; width:64px; height:64px; border-radius:50%; background:#fff; padding:7px; }
+  #nombre .barra { flex:none; width:5px; height:60px; border-radius:3px; background:var(--calipso); transform-origin:50% 50%; }
+  #nombre .txt { overflow:hidden; }
+  #nombre .n1 { font-size:32px; font-weight:850; letter-spacing:-.02em; line-height:1.1; }
+  #nombre .n2 { font-size:17px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--calipso); margin-top:6px; }
+  #nombre .n2 span { color:var(--calipso-m); font-weight:600; }
+  #nombre .luz { position:absolute; top:0; height:100%; width:30%; left:-40%; transform:skewX(-20deg); background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0)); }
   /* Subtítulos karaoke */
   #subs { position:absolute; left:80px; width:1380px; bottom:70px; text-align:center; }
-  .v #subs { left:50px; width:980px; bottom:auto; top:1400px; }
+  .v #subs { left:50px; width:980px; bottom:auto; top:1070px; }
   #subs .w { display:inline-block; font-size:54px; font-weight:850; letter-spacing:-.01em; margin:0 6px; padding:2px 12px 6px; border-radius:12px; text-shadow:0 3px 14px rgba(0,0,0,.65), 0 0 2px rgba(0,0,0,.9); }
   .v #subs .w { font-size:60px; }
   #subs .w.on { background:var(--calipso); color:var(--marino); text-shadow:none; }
@@ -206,7 +213,7 @@
   </div>
 
   <div id="anillo"><div class="onda" id="onda1"></div><div class="onda" id="onda2"></div><div class="borde"></div></div>
-  <div id="nombre" class="cristal oscuro">Sebastián Madariaga <span>· Kinesiólogo</span></div>
+  <div id="nombre" class="cristal oscuro"><img class="logo" src="assets/img/logo.png"><div class="barra" id="nBarra"></div><div class="txt"><div class="n1" id="n1">Sebastián Madariaga</div><div class="n2" id="n2">Kinesiólogo integrativo <span>· SebaMad</span></div></div><div class="luz" id="nLuz"></div></div>
   <div id="subs"></div>
   <div id="flash"></div>
 </div>
@@ -227,12 +234,14 @@ const lerp = (a, b, p) => a + (b - a) * p;
 const ZW = V ? 980 : 1360, ZH = V ? 700 : 780;
 
 // Burbuja: misma geometría que usa render-circulo.mjs
-const B = V ? { x: 56, y: 170, d: 380 } : { x: 1920 - 56 - 330, y: 1080 - 56 - 330, d: 330 };
+// Abajo a la derecha en ambos formatos (en vertical, sobre la zona de botones de Reels/TikTok)
+const B = V ? { x: 1080 - 56 - 380, y: 1920 - 290 - 380, d: 380 } : { x: 1920 - 56 - 350, y: 1080 - 56 - 350, d: 350 };
 window.BURBUJA = B;
 Object.assign($('anillo').style, { left: B.x - 9 + 'px', top: B.y - 9 + 'px', width: B.d + 18 + 'px', height: B.d + 18 + 'px' });
 const nom = $('nombre');
-if (V) Object.assign(nom.style, { left: B.x + B.d + 24 + 'px', top: B.y + B.d / 2 - 26 + 'px' });
-else Object.assign(nom.style, { right: 56 + 'px', top: B.y - 70 + 'px' });
+// En vertical va a la izquierda de la burbuja; en horizontal, encima, alineado a la derecha
+if (V) Object.assign(nom.style, { right: 1080 - B.x + 26 + 'px', top: B.y + B.d / 2 - 48 + 'px' });
+else Object.assign(nom.style, { right: 56 + 'px', top: B.y - 96 - 22 + 'px' });
 
 // Fondos: [desde, hasta, imagen, efecto]  efecto: foco (desenfoque→nítido), golpe (zoom de golpe), suave (fondo desenfocado)
 const k = C;
@@ -415,7 +424,14 @@ function render(t) {
   // Burbuja: anillo con ondas mientras habla
   const habla = k.subs.some((s) => t >= s.a && t < s.b + .1);
   const bo = 1 - tw(t, k.s7, .4);
-  $('anillo').style.opacity = bo; $('nombre').style.opacity = bo * tw(t, .3, .5);
+  $('anillo').style.opacity = bo;
+  // Rótulo: entra deslizando con desenfoque, la barra crece, el texto se revela y pasa un reflejo
+  const nIn = tw(t, .4, .7), nb = tw(t, .6, .4, back), n1 = tw(t, .75, .5), n2 = tw(t, .95, .5);
+  Object.assign($('nombre').style, { opacity: bo * clamp((t - .4) / .3), transform: `translateX(${(1 - nIn) * 80}px)`, filter: `blur(${(1 - nIn) * 12}px)` });
+  $('nBarra').style.transform = `scaleY(${nb})`;
+  $('n1').style.clipPath = `inset(0 ${100 - n1 * 100}% 0 0)`; $('n2').style.clipPath = `inset(0 ${100 - n2 * 100}% 0 0)`;
+  $('n2').style.transform = `translateY(${(1 - n2) * 10}px)`;
+  $('nLuz').style.left = lerp(-40, 140, inOut(((t - 1.4) % 7) / 1.2)) + '%';
   [0, .5].forEach((ph, j) => { const p = ((t * .9) + ph) % 1; const el = $('onda' + (j + 1)); el.style.transform = `scale(${1 + p * .28})`; el.style.opacity = habla ? (1 - p) * .9 : 0; });
 
   // Subtítulos karaoke

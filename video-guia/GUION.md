@@ -37,6 +37,8 @@ Todo el contenido sale de tu página y de tu PDF; no hay cifras ni testimonios i
 
 ## Versión «cara en círculo» (`composicion-circulo.html`, `render-circulo.mjs`)
 
-Solo se ve la cara de Sebastián en un círculo con anillo calipso que vibra mientras habla (abajo a la derecha en 16:9, arriba a la izquierda en 9:16). El resto de la pantalla son imágenes ligadas a cada frase, con efectos: enfoque (desenfoque → nítido), zoom de golpe en cada palabra, tarjetas de cristal esmerilado, foco de luz que se desplaza, barrido de luz y destello en los cortes, y subtítulos que resaltan la palabra que se está diciendo.
+Solo se ve la cara de Sebastián en un círculo con anillo calipso que vibra mientras habla, abajo a la derecha en ambos formatos (en 9:16, sobre la zona de botones de Reels/TikTok), con el rótulo «Sebastián Madariaga · Kinesiólogo integrativo · SebaMad» en cristal, con logo y entrada animada. El resto de la pantalla son imágenes ligadas a cada frase, con efectos: enfoque (desenfoque → nítido), zoom de golpe en cada palabra, tarjetas de cristal esmerilado, foco de luz que se desplaza, barrido de luz y destello en los cortes, y subtítulos que resaltan la palabra que se está diciendo.
 
-`node video-guia/render-circulo.mjs video-guia/assets/avatar.mp4 todos` → `salida/guia-circulo-16x9.mp4` y `salida/guia-circulo-9x16.mp4` (unos 4-5 min por formato).
+El avatar de HeyGen (Avatar III) alterna plano cercano y plano medio cada 3-6 s, y en el círculo eso se ve como un corte. Antes de renderizar, `python3 video-guia/estabilizar.py video-guia/assets/avatar.mp4 video-guia/assets/cara.mp4` detecta cada salto, iguala el tamaño de la cara en todos los tramos (cara más lejos: `K = 2.15`, sube el valor para alejarla más) y hace un fundido de 5 cuadros en cada salto. Necesita `pip install "opencv-python-headless<5"`.
+
+`node video-guia/render-circulo.mjs video-guia/assets/cara.mp4 todos` → `salida/guia-circulo-16x9.mp4` y `salida/guia-circulo-9x16.mp4` (unos 4-5 min por formato).

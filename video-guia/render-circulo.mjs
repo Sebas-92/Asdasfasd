@@ -1,5 +1,6 @@
 // Video con la cara en un círculo: composicion-circulo.html de fondo y el avatar recortado en círculo encima.
-// Uso: node video-guia/render-circulo.mjs <avatar.mp4> [horizontal|vertical|todos]
+// Uso: node video-guia/render-circulo.mjs <cara.mp4> [horizontal|vertical|todos]
+// cara.mp4 sale de estabilizar.py: video cuadrado con la cara siempre del mismo tamaño y sin saltos de encuadre.
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 import { spawn, execFileSync } from 'node:child_process';
@@ -13,8 +14,6 @@ const arg = process.argv[3] || 'todos';
 const FPS = 30;
 const salida = path.join(dir, 'salida');
 fs.mkdirSync(salida, { recursive: true });
-// Recorte cuadrado centrado en la cara dentro del avatar 1080×1920
-const CARA = { lado: 760, x: 172, y: 150 };
 
 const browser = await chromium.launch();
 for (const f of arg === 'todos' ? ['horizontal', 'vertical'] : [arg]) {
@@ -29,7 +28,7 @@ for (const f of arg === 'todos' ? ['horizontal', 'vertical'] : [arg]) {
     `format=gray,geq=lum='if(lte(hypot(X-${B.d * 2},Y-${B.d * 2}),${B.d * 2 - 2}),255,0)',scale=${B.d}:${B.d}:flags=lanczos`, '-frames:v', '1', mascara]);
   const total = Math.round(fin * FPS);
   const mp4 = path.join(salida, `guia-circulo-${f === 'horizontal' ? '16x9' : '9x16'}.mp4`);
-  const filtro = `[0:v]fps=${FPS},tpad=stop_mode=clone:stop_duration=8,crop=${CARA.lado}:${CARA.lado}:${CARA.x}:${CARA.y},scale=${B.d}:${B.d},format=rgba[c];` +
+  const filtro = `[0:v]fps=${FPS},tpad=stop_mode=clone:stop_duration=8,scale=${B.d}:${B.d}:flags=lanczos,format=rgba[c];` +
     `[2:v]format=gray,scale=${B.d}:${B.d}[m];[c][m]alphamerge,fade=t=out:st=${s7}:d=0.4:alpha=1[cara];` +
     `[1:v]format=rgba[base];[base][cara]overlay=${B.x}:${B.y}:eof_action=pass,format=yuv420p[o]`;
   const ff = spawn('ffmpeg', ['-y', '-i', avatar, '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-loop', '1', '-i', mascara,
