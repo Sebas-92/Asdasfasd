@@ -1,0 +1,386 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #f8fbfb;
+      color: #0a2832;
+      overflow: hidden;
+    }
+    #p-puntos {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, #b7dde1 2px, transparent 2.5px);
+      background-size: 44px 44px;
+      opacity: 0.55;
+    }
+    #p-kicker {
+      position: absolute;
+      left: 140px;
+      top: 296px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #0e7080;
+      background: #ddf5f7;
+      padding: 10px 20px;
+    }
+    .p-titulo {
+      position: absolute;
+      left: 140px;
+      top: 366px;
+      width: 700px;
+      font-size: 76px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.04;
+    }
+    .p-titulo em {
+      font-style: normal;
+      color: #0e7080;
+    }
+    #p-telefono {
+      position: absolute;
+      left: 360px;
+      top: 560px;
+      width: 360px;
+      height: 680px;
+      border-radius: 56px;
+      background: #0a2832;
+    }
+    #p-pantalla {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      width: 336px;
+      height: 656px;
+      border-radius: 44px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .p-vista {
+      position: absolute;
+      inset: 0;
+      padding: 64px 22px 0;
+    }
+    .p-barra {
+      position: absolute;
+      left: 22px;
+      top: 30px;
+      width: 292px;
+      height: 10px;
+      border-radius: 5px;
+      background: #ddf5f7;
+    }
+    .p-barra div {
+      height: 100%;
+      border-radius: 5px;
+      background: #2cb6c4;
+    }
+    .p-mini {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #0e7080;
+    }
+    .p-preg {
+      margin-top: 14px;
+      font-size: 31px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .p-op {
+      position: absolute;
+      left: 22px;
+      width: 292px;
+      height: 106px;
+      border-radius: 20px;
+      background: #f8fbfb;
+      border: 2px solid #b7dde1;
+      padding: 22px 24px;
+    }
+    .p-op b {
+      display: block;
+      font-size: 28px;
+    }
+    .p-op span {
+      font-size: 18px;
+      color: #0e7080;
+    }
+    #p-op1-fondo {
+      position: absolute;
+      inset: -2px;
+      border-radius: 20px;
+      background: #0a2832;
+    }
+    #p-op1 b,
+    #p-op1 span {
+      position: relative;
+    }
+    #p-valor {
+      position: absolute;
+      left: 22px;
+      top: 196px;
+      font-size: 72px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: #0e7080;
+    }
+    #p-pista {
+      position: absolute;
+      left: 30px;
+      top: 296px;
+      width: 276px;
+      height: 12px;
+      border-radius: 6px;
+      background: #ddf5f7;
+    }
+    #p-relleno {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 276px;
+      height: 12px;
+      border-radius: 6px;
+      background: #2cb6c4;
+      transform-origin: 0 50%;
+    }
+    #p-perilla {
+      position: absolute;
+      left: -16px;
+      top: -12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #0a2832;
+      border: 5px solid #fff;
+    }
+    .p-escala {
+      position: absolute;
+      top: 326px;
+      font-size: 18px;
+      color: #0e7080;
+    }
+    .p-sub {
+      position: absolute;
+      left: 22px;
+      top: 384px;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .p-chip {
+      position: absolute;
+      left: 22px;
+      width: 292px;
+      height: 60px;
+      border-radius: 30px;
+      border: 2px solid #b7dde1;
+      background: #f8fbfb;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 56px;
+      text-align: center;
+    }
+    #p-chip1-fondo {
+      position: absolute;
+      inset: -2px;
+      border-radius: 30px;
+      background: #0a2832;
+    }
+    #p-chip1 span {
+      position: relative;
+    }
+    #p-check {
+      width: 84px;
+      height: 84px;
+    }
+    .p-fila {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 18px;
+      padding: 16px 16px;
+      border-radius: 16px;
+      background: #f8fbfb;
+      border: 2px solid #ddf5f7;
+      font-size: 21px;
+      font-weight: 700;
+    }
+    .p-fila i {
+      flex: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #2cb6c4;
+    }
+    #p-boton {
+      position: absolute;
+      left: 20px;
+      top: 560px;
+      width: 296px;
+      height: 60px;
+      border-radius: 30px;
+      background: #0a2832;
+      color: #fff;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 60px;
+      text-align: center;
+    }
+    #p-dedo {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 64px;
+      height: 200px;
+    }
+    #p-zoom {
+      position: absolute;
+      inset: 0;
+      background: #0a2832;
+    }
+  </style>
+  <div id="root" data-composition-id="app" data-width="1080" data-height="1920">
+    <div id="p-puntos"></div>
+    <div id="p-kicker" class="clip" data-start="0" data-duration="6.2">En tu celular</div>
+    <h2 id="p-titulo1" class="p-titulo clip" data-start="0" data-duration="3.5">Respondes a tu <em>ritmo.</em></h2>
+    <h2 id="p-titulo2" class="p-titulo clip" data-start="3.4" data-duration="2.8">
+      Conoces tu punto de partida <em>real.</em>
+    </h2>
+
+    <div id="p-telefono" class="clip" data-start="0" data-duration="6.2">
+      <div id="p-pantalla" data-layout-ignore>
+        <div class="p-barra"><div id="p-progreso"></div></div>
+
+        <div id="p-vistaA" class="p-vista">
+          <div class="p-mini">Evaluación gratuita</div>
+          <div class="p-preg">¿Qué quieres evaluar?</div>
+          <div class="p-op" style="top: 200px"><b>Movilidad</b><span>Cómo te mueves</span></div>
+          <div id="p-op1" class="p-op" style="top: 330px">
+            <div id="p-op1-fondo"></div>
+            <b id="p-op1-t">Dolor</b><span id="p-op1-s">Qué te molesta</span>
+          </div>
+        </div>
+
+        <div id="p-vistaB" class="p-vista">
+          <div class="p-preg">¿Cuánto te molesta hoy?</div>
+          <div id="p-valor">0</div>
+          <div id="p-pista">
+            <div id="p-relleno"></div>
+            <div id="p-perilla"></div>
+          </div>
+          <div class="p-escala" style="left: 30px">0</div>
+          <div class="p-escala" style="left: 284px">10</div>
+          <div class="p-sub">¿Desde cuándo?</div>
+          <div class="p-chip" style="top: 432px">Menos de 3 meses</div>
+          <div id="p-chip1" class="p-chip" style="top: 506px">
+            <div id="p-chip1-fondo"></div>
+            <span id="p-chip1-t">Más de 3 meses</span>
+          </div>
+        </div>
+
+        <div id="p-vistaC" class="p-vista">
+          <svg id="p-check" viewBox="0 0 84 84">
+            <circle cx="42" cy="42" r="40" fill="#DDF5F7" />
+            <path id="p-check-linea" d="M24 43 L37 56 L61 30" fill="none" stroke="#0E7080" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div class="p-preg" style="margin-top: 10px">Tu resumen</div>
+          <div id="p-fila0" class="p-fila"><i></i>Qué te está pasando hoy</div>
+          <div id="p-fila1" class="p-fila"><i></i>Qué conviene revisar</div>
+          <div id="p-fila2" class="p-fila"><i></i>Tu siguiente paso</div>
+          <div id="p-boton">Ver siguiente paso</div>
+        </div>
+      </div>
+    </div>
+
+    <svg id="p-dedo" class="clip" data-start="0" data-duration="6.2" viewBox="0 0 64 200" data-layout-ignore>
+      <rect x="4" y="20" width="56" height="190" rx="28" fill="#E7BFA0" />
+      <rect x="0" y="120" width="64" height="90" rx="20" fill="#0E7080" />
+    </svg>
+
+    <div id="p-zoom" class="clip" data-start="5.55" data-duration="0.65"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Finger tip sits at (32, 22) inside #p-dedo: place it on page point (x, y).
+    const punto = (x, y) => ({ x: x - 32, y: y - 22 });
+
+    // Arrival after the whip: the phone lands from below, blurred, and sharpens.
+    tl.fromTo("#p-telefono", { y: 380, filter: "blur(12px)" }, { y: 0, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, 0);
+    tl.fromTo("#p-kicker", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0.1);
+    tl.fromTo("#p-titulo1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.2);
+
+    // Initial states of the screens.
+    tl.fromTo("#p-progreso", { width: "8%" }, { width: "8%", duration: 0.01 }, 0);
+    tl.fromTo("#p-vistaB", { xPercent: 100 }, { xPercent: 100, duration: 0.01 }, 0);
+    tl.fromTo("#p-vistaC", { xPercent: 100 }, { xPercent: 100, duration: 0.01 }, 0);
+    tl.fromTo("#p-op1-fondo", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+    tl.fromTo("#p-chip1-fondo", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+    tl.fromTo("#p-check-linea", { strokeDasharray: 60, strokeDashoffset: 60 }, { strokeDasharray: 60, strokeDashoffset: 60, duration: 0.01 }, 0);
+
+    // 1. Tap "Dolor".
+    tl.fromTo("#p-dedo", { ...punto(760, 1500), opacity: 0 }, { ...punto(560, 970), opacity: 1, duration: 0.55, ease: "power3.out" }, 0.55);
+    tl.to("#p-dedo", { scale: 0.92, duration: 0.08, ease: "power2.in", yoyo: true, repeat: 1 }, 1.12);
+    tl.to("#p-op1", { scale: 0.96, duration: 0.08, ease: "power2.in", yoyo: true, repeat: 1 }, 1.12);
+    tl.to("#p-op1-fondo", { opacity: 1, duration: 0.12, ease: "none" }, 1.16);
+    tl.to(["#p-op1-t", "#p-op1-s"], { color: "#fff", duration: 0.12, ease: "none" }, 1.16);
+
+    // 2. Next screen: intensity and duration.
+    tl.to("#p-vistaA", { xPercent: -100, duration: 0.38, ease: "power3.inOut" }, 1.5);
+    tl.to("#p-vistaB", { xPercent: 0, duration: 0.38, ease: "power3.inOut" }, 1.5);
+    tl.to("#p-progreso", { width: "45%", duration: 0.4, ease: "power2.inOut" }, 1.55);
+    tl.to("#p-dedo", { ...punto(402, 878), duration: 0.35, ease: "power2.inOut" }, 1.6);
+    const valor = { v: 0 };
+    tl.fromTo("#p-relleno", { scaleX: 0 }, { scaleX: 0.6, duration: 0.7, ease: "power2.inOut" }, 2.0);
+    tl.fromTo("#p-perilla", { x: 0 }, { x: 165.6, duration: 0.7, ease: "power2.inOut" }, 2.0);
+    tl.to("#p-dedo", { ...punto(568, 878), duration: 0.7, ease: "power2.inOut" }, 2.0);
+    tl.fromTo(
+      valor,
+      { v: 0 },
+      {
+        v: 6,
+        duration: 0.7,
+        ease: "power2.inOut",
+        onUpdate: () => {
+          document.querySelector("#p-valor").textContent = Math.round(valor.v);
+        },
+      },
+      2.0,
+    );
+    tl.to("#p-dedo", { ...punto(560, 1100), duration: 0.32, ease: "power2.inOut" }, 2.8);
+    tl.to("#p-chip1", { scale: 0.96, duration: 0.08, ease: "power2.in", yoyo: true, repeat: 1 }, 3.14);
+    tl.to("#p-chip1-fondo", { opacity: 1, duration: 0.12, ease: "none" }, 3.18);
+    tl.to("#p-chip1-t", { color: "#fff", duration: 0.12, ease: "none" }, 3.18);
+    tl.to("#p-progreso", { width: "80%", duration: 0.3, ease: "power2.inOut" }, 3.2);
+
+    // Headline swap on the same stage.
+    tl.to("#p-titulo1", { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, 3.3);
+    tl.fromTo("#p-titulo2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 3.42);
+
+    // 3. Summary screen.
+    tl.to("#p-dedo", { ...punto(820, 1600), opacity: 0, duration: 0.35, ease: "power3.in" }, 3.35);
+    tl.to("#p-vistaB", { xPercent: -100, duration: 0.38, ease: "power3.inOut" }, 3.45);
+    tl.to("#p-vistaC", { xPercent: 0, duration: 0.38, ease: "power3.inOut" }, 3.45);
+    tl.to("#p-progreso", { width: "100%", duration: 0.35, ease: "power2.inOut" }, 3.5);
+    tl.to("#p-check-linea", { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }, 3.85);
+    [0, 1, 2].forEach((i) => {
+      tl.fromTo(`#p-fila${i}`, { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, 4.05 + i * 0.12);
+    });
+    tl.fromTo("#p-boton", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 4.45);
+
+    // 4. Tap the button and zoom through it into the closing scene.
+    tl.to("#p-dedo", { ...punto(560, 1170), opacity: 1, duration: 0.4, ease: "power3.out" }, 4.85);
+    tl.to("#p-boton", { scale: 0.95, duration: 0.08, ease: "power2.in", yoyo: true, repeat: 1 }, 5.38);
+    tl.fromTo(
+      "#p-zoom",
+      { clipPath: "inset(1132px 392px 728px 392px round 30px)" },
+      { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: 0.55, ease: "power3.in" },
+      5.6,
+    );
+    window.__timelines["app"] = tl;
+  </script>
+</template>

@@ -1,0 +1,111 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0a2832;
+      color: #fff;
+      overflow: hidden;
+    }
+    #a-contenido {
+      position: absolute;
+      inset: 0;
+    }
+    #a-kicker {
+      position: absolute;
+      left: 140px;
+      top: 300px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #0a2832;
+      background: #2cb6c4;
+      padding: 12px 22px;
+    }
+    #a-titulo {
+      position: absolute;
+      left: 140px;
+      top: 380px;
+      width: 760px;
+      font-size: 104px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+    }
+    #a-titulo span {
+      display: inline-block;
+    }
+    #a-titulo .a-acento {
+      color: #2cb6c4;
+    }
+    #a-apoyo {
+      position: absolute;
+      left: 140px;
+      top: 620px;
+      width: 720px;
+      font-size: 44px;
+      line-height: 1.25;
+      color: #b6e8ec;
+    }
+    #a-ilus {
+      position: absolute;
+      left: 190px;
+      top: 790px;
+      width: 700px;
+      height: 440px;
+      overflow: visible;
+    }
+    #a-panel {
+      position: absolute;
+      inset: 0;
+      background: #f8fbfb;
+    }
+  </style>
+  <div id="root" data-composition-id="alarma" data-width="1080" data-height="1920">
+    <div id="a-contenido">
+      <div id="a-kicker" class="clip" data-start="0" data-duration="3">Piénsalo así</div>
+      <h2 id="a-titulo" class="clip" data-start="0" data-duration="3">
+        <span id="a-w0">El</span> <span id="a-w1">dolor</span> <span id="a-w2">es</span>
+        <span id="a-w3">una</span> <span id="a-w4" class="a-acento">alarma.</span>
+      </h2>
+      <p id="a-apoyo" class="clip" data-start="0" data-duration="3">Primero, entiende qué la activa.</p>
+      <svg id="a-ilus" class="clip" data-start="0" data-duration="3" viewBox="100 120 700 440" data-layout-allow-overflow>
+        <line x1="120" y1="170" x2="780" y2="170" stroke="#0E7080" stroke-width="4" />
+        <path id="a-onda0" d="M330 250 Q450 330 570 250" fill="none" stroke="#2CB6C4" stroke-width="8" stroke-linecap="round" />
+        <path id="a-onda1" d="M290 280 Q450 400 610 280" fill="none" stroke="#2CB6C4" stroke-width="8" stroke-linecap="round" />
+        <path id="a-onda2" d="M250 310 Q450 470 650 310" fill="none" stroke="#2CB6C4" stroke-width="8" stroke-linecap="round" />
+        <rect x="340" y="170" width="220" height="44" fill="#F8FBFB" />
+        <ellipse cx="450" cy="214" rx="110" ry="26" fill="#F8FBFB" />
+        <circle id="a-led" cx="450" cy="214" r="10" fill="#2CB6C4" />
+        <g transform="translate(610 420)">
+          <g id="a-lupa">
+            <circle cx="0" cy="0" r="78" fill="#0A2832" stroke="#F8FBFB" stroke-width="14" />
+            <rect x="50" y="48" width="26" height="120" rx="13" fill="#F8FBFB" transform="rotate(-45 63 60)" />
+            <text text-anchor="middle" y="24" font-size="70" font-weight="900" fill="#2CB6C4">?</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div id="a-panel" class="clip" data-start="2.68" data-duration="0.32"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#a-kicker", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0.05);
+    for (let i = 0; i < 5; i++) {
+      tl.fromTo(`#a-w${i}`, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out" }, 0.15 + i * 0.08);
+    }
+    tl.fromTo("#a-apoyo", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.85);
+    // The alarm sounds: three waves leave the detector one after another (no loop).
+    [0, 1, 2].forEach((i) => {
+      tl.fromTo(`#a-onda${i}`, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 0.3 + i * 0.18);
+      tl.to(`#a-onda${i}`, { opacity: 0.25, duration: 0.5, ease: "power2.out" }, 0.5 + i * 0.18);
+    });
+    // The magnifier comes to look at what triggers it.
+    tl.fromTo("#a-lupa", { x: 260, opacity: 0, rotation: 20, transformOrigin: "50% 50%" }, { x: 0, opacity: 1, rotation: 0, duration: 0.6, ease: "expo.out" }, 1.25);
+    // Whip up: the content leaves upward while the light ground of the app rises.
+    tl.to("#a-contenido", { y: -420, filter: "blur(14px)", opacity: 0, duration: 0.3, ease: "power3.in" }, 2.66);
+    tl.fromTo("#a-panel", { yPercent: 100 }, { yPercent: 0, duration: 0.3, ease: "power3.inOut" }, 2.68);
+    window.__timelines["alarma"] = tl;
+  </script>
+</template>

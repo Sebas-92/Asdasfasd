@@ -1,0 +1,115 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #f8fbfb;
+      color: #0a2832;
+      overflow: hidden;
+    }
+    #g-puntos {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, #b7dde1 2px, transparent 2.5px);
+      background-size: 44px 44px;
+      opacity: 0.55;
+    }
+    .g-kicker {
+      position: absolute;
+      left: 140px;
+      top: 300px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #0e7080;
+      background: #ddf5f7;
+      padding: 12px 22px;
+    }
+    #g-titulo {
+      position: absolute;
+      left: 140px;
+      top: 380px;
+      width: 760px;
+      font-size: 92px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+    }
+    #g-titulo em {
+      font-style: normal;
+      color: #0e7080;
+    }
+    #g-ilus {
+      position: absolute;
+      left: 347px;
+      top: 790px;
+      width: 386px;
+      height: 450px;
+      overflow: visible;
+    }
+    #g-iris {
+      position: absolute;
+      inset: 0;
+      background: #0a2832;
+    }
+  </style>
+  <div id="root" data-composition-id="gancho" data-width="1080" data-height="1920">
+    <div id="g-puntos"></div>
+    <div id="g-kicker" class="g-kicker clip" data-start="0" data-duration="3.2">Evaluación gratuita</div>
+    <h1 id="g-titulo" class="clip" data-start="0" data-duration="3.2">
+      ¿Te duele y no sabes por dónde <em>empezar?</em>
+    </h1>
+    <svg id="g-ilus" class="clip" data-start="0" data-duration="3.2" viewBox="120 110 660 770" data-layout-allow-overflow>
+      <line x1="160" y1="866" x2="740" y2="866" stroke="#B7DDE1" stroke-width="4" />
+      <rect x="392" y="560" width="54" height="290" rx="26" fill="#0A2832" />
+      <rect x="454" y="560" width="54" height="290" rx="26" fill="#0A2832" />
+      <rect x="378" y="836" width="74" height="28" rx="14" fill="#0E7080" />
+      <rect x="448" y="836" width="74" height="28" rx="14" fill="#0E7080" />
+      <rect x="338" y="320" width="42" height="220" rx="21" fill="#0B5F6C" />
+      <circle cx="359" cy="545" r="22" fill="#E7BFA0" />
+      <rect x="370" y="300" width="160" height="290" rx="60" fill="#0E7080" />
+      <rect x="434" y="230" width="32" height="80" fill="#E7BFA0" />
+      <circle cx="450" cy="200" r="58" fill="#E7BFA0" />
+      <path d="M391 208 Q386 130 450 130 Q514 130 509 208 Q502 166 450 164 Q398 166 391 208Z" fill="#0A2832" />
+      <g transform="rotate(12 521 330)">
+        <rect x="500" y="320" width="42" height="200" rx="21" fill="#0B5F6C" />
+        <circle cx="521" cy="520" r="22" fill="#E7BFA0" />
+      </g>
+      <circle id="g-onda1" cx="478" cy="512" r="14" fill="none" stroke="#2CB6C4" stroke-width="6" />
+      <circle id="g-onda2" cx="478" cy="512" r="14" fill="none" stroke="#2CB6C4" stroke-width="6" />
+      <circle cx="478" cy="512" r="13" fill="#2CB6C4" />
+      <g transform="translate(230 250)">
+        <g id="g-chip0">
+          <rect x="-160" y="-50" width="320" height="100" rx="50" fill="#fff" stroke="#B7DDE1" stroke-width="3" />
+          <text text-anchor="middle" y="17" font-size="50" font-weight="700" fill="#0A2832">¿Reposo?</text>
+        </g>
+      </g>
+      <g transform="translate(705 205)">
+        <g id="g-chip1">
+          <rect x="-180" y="-50" width="360" height="100" rx="50" fill="#fff" stroke="#B7DDE1" stroke-width="3" />
+          <text text-anchor="middle" y="17" font-size="50" font-weight="700" fill="#0A2832">¿Ejercicio?</text>
+        </g>
+      </g>
+      <g transform="translate(700 450)">
+        <g id="g-chip2">
+          <rect x="-160" y="-50" width="320" height="100" rx="50" fill="#0A2832" />
+          <text text-anchor="middle" y="17" font-size="50" font-weight="700" fill="#fff">¿Esperar?</text>
+        </g>
+      </g>
+    </svg>
+    <div id="g-iris" class="clip" data-start="2.7" data-duration="0.5"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Frame 0 already carries the hook line; the pain point and the doubts act on it.
+    tl.fromTo("#g-onda1", { attr: { r: 14 }, opacity: 1 }, { attr: { r: 90 }, opacity: 0, duration: 1.1, ease: "power2.out" }, 0.15);
+    tl.fromTo("#g-onda2", { attr: { r: 14 }, opacity: 1 }, { attr: { r: 90 }, opacity: 0, duration: 1.1, ease: "power2.out" }, 1.15);
+    ["#g-chip0", "#g-chip1", "#g-chip2"].forEach((id, i) => {
+      tl.fromTo(id, { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, 0.45 + i * 0.4);
+    });
+    // Iris from the pain point onto the navy world of the next scene.
+    tl.fromTo("#g-iris", { clipPath: "circle(0px at 556px 1025px)" }, { clipPath: "circle(2300px at 556px 1025px)", duration: 0.48, ease: "power3.in" }, 2.7);
+    window.__timelines["gancho"] = tl;
+  </script>
+</template>

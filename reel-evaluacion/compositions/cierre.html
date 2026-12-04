@@ -1,0 +1,103 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0a2832;
+      color: #fff;
+      overflow: hidden;
+    }
+    #c-kicker {
+      position: absolute;
+      left: 140px;
+      top: 400px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #0a2832;
+      background: #2cb6c4;
+      padding: 12px 22px;
+    }
+    #c-titulo {
+      position: absolute;
+      left: 140px;
+      top: 480px;
+      width: 780px;
+      font-size: 104px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+    }
+    #c-titulo span {
+      display: inline-block;
+    }
+    #c-titulo .c-acento {
+      color: #2cb6c4;
+    }
+    #c-url {
+      position: absolute;
+      left: 140px;
+      top: 840px;
+      width: 760px;
+      padding: 26px 34px;
+      border-radius: 70px;
+      background: #f8fbfb;
+      color: #0a2832;
+      font-size: 72px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    #c-url i {
+      display: inline-block;
+      width: 22px;
+      height: 22px;
+      margin-right: 22px;
+      border-radius: 50%;
+      background: #2cb6c4;
+      vertical-align: middle;
+      position: relative;
+      top: -6px;
+    }
+    #c-aviso {
+      position: absolute;
+      left: 140px;
+      top: 1030px;
+      width: 620px;
+      font-size: 38px;
+      line-height: 1.3;
+      color: #b6e8ec;
+    }
+    #c-firma {
+      position: absolute;
+      left: 140px;
+      top: 1180px;
+      font-size: 28px;
+      letter-spacing: 0.06em;
+      color: #b6e8ec;
+    }
+  </style>
+  <div id="root" data-composition-id="cierre" data-width="1080" data-height="1920">
+    <div id="c-kicker" class="clip" data-start="0" data-duration="2.6">Tu punto de partida</div>
+    <h2 id="c-titulo" class="clip" data-start="0" data-duration="2.6">
+      <span id="c-w0">Haz</span> <span id="c-w1">tu</span> <span id="c-w2">evaluación</span>
+      <span id="c-w3" class="c-acento">gratuita.</span>
+    </h2>
+    <div id="c-url" class="clip" data-start="0" data-duration="2.6"><i></i>sebamad.cl</div>
+    <p id="c-aviso" class="clip" data-start="0" data-duration="2.6">No reemplaza una consulta: te prepara para ella.</p>
+    <div id="c-firma" class="clip" data-start="0" data-duration="2.6">Sebastián · SebaMad</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#c-kicker", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0.05);
+    for (let i = 0; i < 4; i++) {
+      tl.fromTo(`#c-w${i}`, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out" }, 0.12 + i * 0.07);
+    }
+    // The address arrives as the object the viewer must remember: it grows from the pill.
+    tl.fromTo("#c-url", { scale: 0.6, opacity: 0, transformOrigin: "0% 50%" }, { scale: 1, opacity: 1, duration: 0.5, ease: "elastic.out(1, 0.75)" }, 0.3);
+    tl.fromTo("#c-aviso", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.38);
+    tl.fromTo("#c-firma", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 0.42);
+    window.__timelines["cierre"] = tl;
+  </script>
+</template>
