@@ -226,7 +226,6 @@
 </div>
 
 <script src="cues.js"></script>
-<script src="assets/cuerpo-saltos.js" onerror="window.SALTOS=[]"></script>
 <script>
 const params = new URLSearchParams(location.search);
 const V = params.get('formato') === 'vertical';
@@ -443,9 +442,7 @@ function render(t) {
   const bo = 1 - tw(t, k.s7, .4);
   $('anillo').style.opacity = bo;
   const res = habla ? .85 + .15 * Math.sin(t * 5.5) : .7;
-  // En cada salto de cámara la figura sale y entra (recortar.py); el halo la acompaña
-  const fuera = R ? Math.max(0, ...(window.SALTOS || []).map((sj) => { const d = t - sj; return d >= -.22 && d < 0 ? ((d + .22) / .22) ** 2 : d >= 0 && d < .45 ? (1 - d / .45) ** 2 : 0; })) : 0;
-  $('halo').style.opacity = bo * res * tw(t, .2, .6) * (1 - .7 * fuera); $('halo').style.transform = `scale(${.96 + .06 * res})`;
+  $('halo').style.opacity = bo * res * tw(t, .2, .6); $('halo').style.transform = `scale(${.96 + .06 * res})`;
   // Rótulo: entra deslizando con desenfoque, la barra crece, el texto se revela y pasa un reflejo
   const nIn = tw(t, .4, .7), nb = tw(t, .6, .4, back), n1 = tw(t, .75, .5), n2 = tw(t, .95, .5);
   Object.assign($('nombre').style, { opacity: bo * clamp((t - .4) / .3), transform: `translateX(${(1 - nIn) * 80}px)`, filter: `blur(${(1 - nIn) * 12}px)` });
