@@ -18,7 +18,9 @@ entrada, base = sys.argv[1], sys.argv[2]
 OW, OH = 900, 1080      # tamaño del recorte de salida
 K = 2.2                 # ancho del recorte = K × ancho de la cara (más alto = figura más pequeña)
 ALTO_CARA = .30         # centro de la cara a esta fracción del alto del recorte
-FUNDIDO = 5             # cuadros de fundido en cada salto
+FUNDIDO = 5             # cuadros de fundido en cada salto (si DISIMULAR es False)
+DISIMULAR = True        # en cada salto la figura baja y se desvanece, y vuelve a subir: el cambio de cámara no se ve
+SALE, ENTRA = .22, .34  # segundos de salida antes del salto y de entrada después
 DESVANECER = .07        # el borde inferior se desvanece en esta fracción del alto
 modelo = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets/modelos/rvm_mobilenetv3_fp32.onnx")
 
@@ -46,6 +48,9 @@ umbral = max(8.0, np.median(dif) * 6)
 saltos = [i for i in range(1, N) if dif[i] > umbral]
 saltos = [s for j, s in enumerate(saltos) if j == 0 or s - saltos[j - 1] > 10]
 print("saltos (s):", [round(s / 30, 2) for s in saltos])
+# La composición lee los saltos para que el halo acompañe la salida y entrada de la figura
+with open(base + "-saltos.js", "w") as fj:
+    fj.write("window.SALTOS = %s;\n" % [round(s / 30, 3) for s in saltos])
 
 limites = [0] + saltos + [N]
 cajas = []
@@ -89,7 +94,22 @@ for i, f in enumerate(cuadros()):
     if i in saltos:
         previo = ultimo
     s = max([s for s in saltos if s <= i], default=None)
-    if s is not None and i - s < FUNDIDO:
+    if DISIMULAR:
+        k = 0.0
+        for sj in saltos:
+            dt = (i - sj) / 30
+            if -SALE <= dt < 0:
+                q = (dt + SALE) / SALE; k = max(k, q * q)                 # sale acelerando
+            elif 0 <= dt < ENTRA:
+                q = 1 - dt / ENTRA; k = max(k, q ** 3)                     # entra frenando
+        if k > 0:
+            dy = int(k * .32 * OH)
+            M = np.float32([[1, 0, 0], [0, 1, dy]])
+            c = cv2.warpAffine(c, M, (OW, OH)); a = cv2.warpAffine(a, M, (OW, OH)) * (1 - k)
+            if k > .05:
+                r = int(1 + k * 12) * 2 + 1
+                c = cv2.GaussianBlur(c, (r, r), 0); a = cv2.GaussianBlur(a, (r, r), 0)
+    elif s is not None and i - s < FUNDIDO:
         p = (i - s + 1) / (FUNDIDO + 1)
         c, a = previo[0] * (1 - p) + c * p, previo[1] * (1 - p) + a * p
     else:
